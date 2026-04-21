@@ -56,6 +56,6 @@ architecture Behavioral of RegBank is
         
 
 begin
-
+    
 
 end Behavioral;
