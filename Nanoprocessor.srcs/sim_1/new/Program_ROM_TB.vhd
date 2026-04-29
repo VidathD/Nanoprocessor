@@ -77,11 +77,11 @@ begin
                 tb_address <= "101";
                 wait for 100 ns;
                 
-                -- Test Address 6 (Empty)
+                -- Test Address 6 
                 tb_address <= "110";
                 wait for 100 ns;
                 
-                -- Test Address 7 (Empty)
+                -- Test Address 7 
                 tb_address <= "111";
                 wait for 100 ns;
 
