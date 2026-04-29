@@ -33,34 +33,36 @@ use WORK.BUSES.ALL;
 --use UNISIM.VComponents.all;
 
 entity RegBank is
-    Port ( RegSel : in STD_LOGIC_VECTOR (2 downto 0);
-           Data : in STD_LOGIC_VECTOR (3 downto 0);
+    Port ( RegSel : in M;
+           D : in DT;
            Res : in STD_LOGIC;
            Clk : in STD_LOGIC;
-           RegVals : out buses_8x4);
+           RegVals : out DB);
 end RegBank;
 
 architecture Behavioral of RegBank is
     component Decoder_3_to_8
-        Port ( I : in STD_LOGIC_VECTOR (2 downto 0);
-               Y : out STD_LOGIC_VECTOR (7 downto 0));
+        Port ( I : in M;
+               EN : in STD_LOGIC;
+               Y : out bus8);
     end component;
     
     component DReg
-        Port ( D : in STD_LOGIC_VECTOR (3 downto 0);
+        Port ( D : in DT;
                Res : in STD_LOGIC;
                Clk : in STD_LOGIC;
                En : in STD_LOGIC;
-               Q : out STD_LOGIC_VECTOR (3 downto 0));
+               Q : out DT);
     end component;
         
-signal RegSelArr : std_logic_vector (7 downto 0);
+signal RegSelArr : bus8;
 
 begin
 
     RegDecoder : Decoder_3_to_8
         port map(
             I  => RegSel,
+            EN => '1',
             Y  => RegSelArr
         );
         
@@ -73,7 +75,7 @@ begin
     );
     
     R1 : DReg port map(
-        D   => Data,
+        D   => D,
         Res => Res,
         En  => RegSelArr(1),
         Clk => Clk,
@@ -81,7 +83,7 @@ begin
     );
     
     R2 : DReg port map(
-        D   => Data,
+        D   => D,
         Res => Res,
         En  => RegSelArr(2),
         Clk => Clk,
@@ -89,7 +91,7 @@ begin
     );
         
     R3 : DReg port map(
-        D   => Data,
+        D   => D,
         Res => Res,
         En  => RegSelArr(3),
         Clk => Clk,
@@ -97,7 +99,7 @@ begin
     );
     
     R4 : DReg port map(
-        D   => Data,
+        D   => D,
         Res => Res,
         En  => RegSelArr(4),
         Clk => Clk,
@@ -105,7 +107,7 @@ begin
     );
     
     R5 : DReg port map(
-        D   => Data,
+        D   => D,
         Res => Res,
         En  => RegSelArr(5),
         Clk => Clk,
@@ -113,7 +115,7 @@ begin
     );
     
     R6 : DReg port map(
-        D   => Data,
+        D   => D,
         Res => Res,
         En  => RegSelArr(6),
         Clk => Clk,
@@ -121,7 +123,7 @@ begin
     );
     
     R7 : DReg port map(
-        D   => Data,
+        D   => D,
         Res => Res,
         En  => RegSelArr(7),
         Clk => Clk,

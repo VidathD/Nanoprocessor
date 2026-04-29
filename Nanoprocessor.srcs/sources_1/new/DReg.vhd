@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use WORK.BUSES.ALL;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -32,11 +33,11 @@ use IEEE.STD_LOGIC_1164.ALL;
 --use UNISIM.VComponents.all;
 
 entity DReg is
-    Port ( D : in STD_LOGIC_VECTOR (3 downto 0);
+    Port ( D : in DT;
            Res : in STD_LOGIC;
            Clk : in STD_LOGIC;
            En : in STD_LOGIC;
-           Q : out STD_LOGIC_VECTOR (3 downto 0));
+           Q : out DT);
 end DReg;
 
 architecture Behavioral of DReg is
