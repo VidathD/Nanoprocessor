@@ -32,8 +32,8 @@ use ieee.numeric_std.all;
 --use UNISIM.VComponents.all;
 
 entity Program_ROM is
-    Port ( address : in STD_LOGIC_VECTOR (2 downto 0);
-           data : out STD_LOGIC_VECTOR (11 downto 0)
+    Port ( address : in std_logic_vector (2 downto 0);
+           data : out std_logic_vector (11 downto 0)
     );
 end Program_ROM;
 
@@ -44,9 +44,9 @@ type rom_type is array (0 to 7) of std_logic_vector(11 downto 0);
 signal instruction_ROM : rom_type := (
      "101110000001", -- ROM 0: MOVI R7, 1  
      "100010000010", -- ROM 1: MOVI R1, 2  
-     "001110010000", -- ROM 2: ADD R7, R1  (R7 = 1 + 2 = 3)
+     "001110010000", -- ROM 2: ADD R7, R1   (R7 = 1 + 2 = 3)
      "100100000011", -- ROM 3: MOVI R2, 3  
-     "001110100000", -- ROM 4: ADD R7, R2  (R7 = 3 + 3 = 6)
+     "001110100000", -- ROM 4: ADD R7, R2   (R7 = 3 + 3 = 6)
      "110000000101", -- ROM 5: JZR R0, 5   
      "000000000000", -- ROM 6: 
      "000000000000"  -- ROM 7: 

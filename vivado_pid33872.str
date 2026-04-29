@@ -639,3 +639,34 @@ typeControlKey(null, null, 'z');
 typeControlKey(null, null, 'z');
 selectCodeEditor("Add_Sub_4_bit.vhd", 491, 135); // cd (w, ch)
 selectTab("PlanAheadTabBaseWorkspace_JideTabbedPane", (HResource) null, "Program_ROM.vhd", 4); // k (j, ch)
+// HMemoryUtils.trashcanNow. Engine heap size: 1,652 MB. GUI used memory: 90 MB. Current time: 4/29/26 9:11:22 PM IST
+// TclEventType: DG_GRAPH_STALE
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: DG_ANALYSIS_MSG_RESET
+// TclEventType: DG_GRAPH_GENERATED
+// HMemoryUtils.trashcanNow. Engine heap size: 1,652 MB. GUI used memory: 86 MB. Current time: 4/29/26 9:41:25 PM IST
+// TclEventType: DG_GRAPH_STALE
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: DG_ANALYSIS_MSG_RESET
+// TclEventType: DG_GRAPH_GENERATED
+// Elapsed time: 4058 seconds
+selectTab("PlanAheadTabBaseWorkspace_JideTabbedPane", (HResource) null, "Program_ROM_TB.vhd", 6); // k (j, ch)
+selectTab("PlanAheadTabBaseWorkspace_JideTabbedPane", (HResource) null, "Program_ROM.vhd", 4); // k (j, ch)
+// Elapsed time: 18 seconds
+selectTab("PlanAheadTabBaseWorkspace_JideTabbedPane", (HResource) null, "Program_ROM_TB.vhd", 6); // k (j, ch)
+selectCodeEditor("Program_ROM_TB.vhd", 238, 311); // cd (w, ch)
+selectCodeEditor("Program_ROM_TB.vhd", 237, 387); // cd (w, ch)
+selectCodeEditor("Program_ROM_TB.vhd", 308, 382); // cd (w, ch)
+selectCodeEditor("Program_ROM_TB.vhd", 308, 382, false, false, false, false, true); // cd (w, ch) - Double Click
+// TclEventType: DG_GRAPH_STALE
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: DG_ANALYSIS_MSG_RESET
+// TclEventType: DG_GRAPH_GENERATED
+// Elapsed time: 32 seconds
+selectTab("PlanAheadTabBaseWorkspace_JideTabbedPane", (HResource) null, "Program_ROM.vhd", 4); // k (j, ch)
+selectCodeEditor("Program_ROM.vhd", 303, 313); // cd (w, ch)
+selectCodeEditor("Program_ROM.vhd", 301, 342); // cd (w, ch)
+// TclEventType: DG_GRAPH_STALE
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: DG_ANALYSIS_MSG_RESET
+// TclEventType: DG_GRAPH_GENERATED
