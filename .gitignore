@@ -1,1 +1,7 @@
 /Nanoprocessor.cache
+/Nanoprocessor.runs
+/Nanoprocessor.sim
+/Nanoprocessor.ip_user_files
+/Nanoprocessor.hw
+*.jou
+*.log
