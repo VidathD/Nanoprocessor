@@ -55,21 +55,21 @@ architecture Behavioral of Add_Sub_4_bit is
         );
     end component;
 
-    SIGNAL B_inter, S_inter: STD_LOGIC_VECTOR(3 DOWNTO 0);
+    SIGNAL A_inter, S_inter: STD_LOGIC_VECTOR(3 DOWNTO 0);
 
 begin
 
     -- XOR logic: Generates the 4 separate RTL_XOR gates shown in your schematic
-    B_inter(0) <= B_AS(0) XOR CTRL; 
-    B_inter(1) <= B_AS(1) XOR CTRL;
-    B_inter(2) <= B_AS(2) XOR CTRL;
-    B_inter(3) <= B_AS(3) XOR CTRL;
+    A_inter(0) <= A_AS(0) XOR CTRL; 
+    A_inter(1) <= A_AS(1) XOR CTRL;
+    A_inter(2) <= A_AS(2) XOR CTRL;
+    A_inter(3) <= A_AS(3) XOR CTRL;
 
     -- Port map uses the buses directly
     RCA_4_0 : RCA_4
         port map(
             A     => A_AS,
-            B     => B_inter,
+            B     => A_inter,
             C_in  => CTRL,
             S     => S_inter,
             C_out => OverFlow
