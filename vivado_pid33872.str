@@ -670,3 +670,339 @@ selectCodeEditor("Program_ROM.vhd", 301, 342); // cd (w, ch)
 // TclEventType: FILE_SET_CHANGE
 // TclEventType: DG_ANALYSIS_MSG_RESET
 // TclEventType: DG_GRAPH_GENERATED
+// Elapsed time: 261 seconds
+selectTab("PlanAheadTabBaseWorkspace_JideTabbedPane", (HResource) null, "Add_Sub_4_bit.vhd", 5); // k (j, ch)
+selectCodeEditor("Add_Sub_4_bit.vhd", 506, 234); // cd (w, ch)
+typeControlKey((HResource) null, "Add_Sub_4_bit.vhd", 'c'); // cd (w, ch)
+// Elapsed time: 311 seconds
+selectCodeEditor("Add_Sub_4_bit.vhd", 673, 315); // cd (w, ch)
+unMinimizeFrame(PAResourceOtoP.PAViews_SOURCES, "Sources"); // aw
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+selectButton(PAResourceCommand.PACommandNames_ADD_SOURCES, "Sources_add_sources"); // B (f, ch)
+// Run Command: PAResourceCommand.PACommandNames_ADD_SOURCES
+// c (ch): Add Sources: addNotify
+selectButton("NEXT", "Next >"); // JButton (j, c)
+selectButton(PAResourceQtoS.SrcChooserPanel_CREATE_FILE, "Create File"); // a (C, c)
+// F (c): Create Source File: addNotify
+selectComboBox(PAResourceAtoD.CreateSrcFileDialog_FILE_TYPE, "VHDL", 3); // cm (Q, F)
+setText(PAResourceAtoD.CreateSrcFileDialog_FILE_NAME, "Add_Sub_4_bit_TB"); // X (Q, F)
+selectButton(RDIResource.BaseDialog_OK, "OK"); // a (F)
+dismissDialog("Create Source File"); // F (c)
+selectButton("FINISH", "Finish"); // JButton (j, c)
+// 'h' command handler elapsed time: 9 seconds
+dismissDialog("Add Sources"); // c (ch)
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: FILE_SET_OPTIONS_CHANGE
+// Tcl Message: set_property SOURCE_SET sources_1 [get_filesets sim_1] 
+// Tcl Message: close [ open C:/Users/User/Documents/GitHub/UniMed_new/Nanoprocessor/Nanoprocessor.srcs/sim_1/new/Add_Sub_4_bit_TB.vhd w ] 
+// TclEventType: DG_GRAPH_STALE
+// TclEventType: FILE_SET_CHANGE
+// Tcl Message: add_files -fileset sim_1 C:/Users/User/Documents/GitHub/UniMed_new/Nanoprocessor/Nanoprocessor.srcs/sim_1/new/Add_Sub_4_bit_TB.vhd 
+// I (ch): Define Module: addNotify
+selectButton(RDIResource.BaseDialog_OK, "OK"); // a (I)
+// TclEventType: FILE_SET_CHANGE
+selectButton("PAResourceAtoD.DefineModulesDialog_YOU_HAVE_MADE_CHANGES_TO_MODULE_Yes", "Yes"); // JButton (A, H)
+dismissDialog("Define Module"); // I (ch)
+// TclEventType: DG_ANALYSIS_MSG_RESET
+// TclEventType: DG_GRAPH_GENERATED
+// TclEventType: DG_GRAPH_STALE
+// TclEventType: FILE_SET_CHANGE
+// Tcl Message: update_compile_order -fileset sim_1 
+// TclEventType: DG_ANALYSIS_MSG_RESET
+// TclEventType: DG_GRAPH_GENERATED
+selectTree(PAResourceEtoH.FileSetPanel_FILE_SET_PANEL_TREE, "[root, Simulation Sources, sim_1, Add_Sub_4_bit_TB(Behavioral) (Add_Sub_4_bit_TB.vhd)]", 12, false, false, false, false, true, false); // B (D, ch) - Popup Trigger
+selectMenu(PAResourceCommand.PACommandNames_AUTO_UPDATE_HIER, "Hierarchy Update"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu(PAResourceQtoS.SrcMenu_IP_HIERARCHY, "IP Hierarchy"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenuItem(PAResourceCommand.PACommandNames_SET_AS_TOP, "Set as Top"); // ac (ai, Popup.HeavyWeightWindow)
+// Run Command: PAResourceCommand.PACommandNames_SET_AS_TOP
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: FILE_SET_OPTIONS_CHANGE
+// Tcl Message: set_property top Add_Sub_4_bit_TB [get_filesets sim_1] 
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: FILE_SET_OPTIONS_CHANGE
+// Tcl Message: set_property top_lib xil_defaultlib [get_filesets sim_1] 
+// TclEventType: DG_GRAPH_STALE
+// TclEventType: DG_ANALYSIS_MSG_RESET
+// TclEventType: DG_GRAPH_GENERATED
+// TclEventType: DG_GRAPH_STALE
+// TclEventType: FILE_SET_CHANGE
+// Tcl Message: update_compile_order -fileset sim_1 
+// TclEventType: DG_ANALYSIS_MSG_RESET
+// TclEventType: DG_GRAPH_GENERATED
+selectTree(PAResourceEtoH.FileSetPanel_FILE_SET_PANEL_TREE, "[root, Simulation Sources, sim_1, Add_Sub_4_bit_TB(Behavioral) (Add_Sub_4_bit_TB.vhd)]", 12, false); // B (D, ch)
+selectTree(PAResourceEtoH.FileSetPanel_FILE_SET_PANEL_TREE, "[root, Simulation Sources, sim_1, Add_Sub_4_bit_TB(Behavioral) (Add_Sub_4_bit_TB.vhd)]", 12, false, false, false, false, false, true); // B (D, ch) - Double Click
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+selectButton(PAResourceCommand.PACommandNames_TOGGLE_VIEW_NAV, (String) null); // B (E, ch)
+// Run Command: PAResourceCommand.PACommandNames_TOGGLE_VIEW_NAV
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// Elapsed time: 46 seconds
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 5, 416); // cd (w, ch)
+typeControlKey((HResource) null, "Add_Sub_4_bit_TB.vhd", 'v'); // cd (w, ch)
+// Elapsed time: 21 seconds
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 139, 404); // cd (w, ch)
+typeControlKey((HResource) null, "Add_Sub_4_bit_TB.vhd", 'v'); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 4, 295); // cd (w, ch)
+// Elapsed time: 49 seconds
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 44, 459); // cd (w, ch)
+typeControlKey((HResource) null, "Add_Sub_4_bit_TB.vhd", 'v'); // cd (w, ch)
+// Elapsed time: 10 seconds
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 47, 72); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 47, 81); // cd (w, ch)
+typeControlKey((HResource) null, "Add_Sub_4_bit_TB.vhd", 'v'); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 3, 109); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 76, 263); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 56, 298); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 196, 317); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 399, 365); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 250, 247); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 189, 266); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 184, 281); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 188, 298); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 257, 333); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 245, 346); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 226, 366); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 568, 389); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 399, 417); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 255, 432); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 234, 454); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 565, 464); // cd (w, ch)
+// Elapsed time: 13 seconds
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 55, 255); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 57, 330); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 52, 397); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 58, 195); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 171, 415); // cd (w, ch)
+// Elapsed time: 17 seconds
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 3, 472); // cd (w, ch)
+typeControlKey((HResource) null, "Add_Sub_4_bit_TB.vhd", 'v'); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 0, 179); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 181, 500); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 224, 150); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 104, 213); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 182, 219); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 228, 229); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 243, 239); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 563, 269); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 229, 295); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 235, 318); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 224, 328); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 562, 344); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 469, 384); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 262, 392); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 221, 415); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 576, 430); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 217, 468); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 49, 222); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 55, 296); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 58, 364); // cd (w, ch)
+// Elapsed time: 52 seconds
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 340, 297); // cd (w, ch)
+typeControlKey((HResource) null, "Add_Sub_4_bit_TB.vhd", 'c'); // cd (w, ch)
+// Elapsed time: 21 seconds
+selectTab("PlanAheadTabBaseWorkspace_JideTabbedPane", (HResource) null, "Add_Sub_4_bit.vhd", 5); // k (j, ch)
+selectCodeEditor("Add_Sub_4_bit.vhd", 304, 203); // cd (w, ch)
+typeControlKey((HResource) null, "Add_Sub_4_bit.vhd", 'c'); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit.vhd", 206, 195); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit.vhd", 276, 98); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit.vhd", 390, 265); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit.vhd", 564, 366); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit.vhd", 376, 115); // cd (w, ch)
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// Elapsed time: 49 seconds
+selectTab("PlanAheadTabBaseWorkspace_JideTabbedPane", (HResource) null, "Add_Sub_4_bit_TB.vhd", 8); // k (j, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 481, 228); // cd (w, ch)
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 851, 208); // cd (w, ch)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+selectCodeEditor("Add_Sub_4_bit_TB.vhd", 585, 153); // cd (w, ch)
+selectTab("PlanAheadTabBaseWorkspace_JideTabbedPane", (HResource) null, "Program_ROM_TB.vhd", 6); // k (j, ch)
+selectTab("PlanAheadTabBaseWorkspace_JideTabbedPane", (HResource) null, "Untitled 1", 7); // k (j, ch)
+// HMemoryUtils.trashcanNow. Engine heap size: 1,652 MB. GUI used memory: 88 MB. Current time: 4/29/26 10:08:44 PM IST
+// TclEventType: WAVEFORM_CLOSE_WCFG
+closeView(RDIResource.RDIViews_WAVEFORM_VIEWER, "Untitled 1"); // w
+selectButton(PAResourceOtoP.PlanAheadTab_SHOW_FLOW_NAVIGATOR, "Flow Navigator"); // z (L, ch)
+selectTree(PAResourceEtoH.FlowNavigatorTreePanel_FLOW_NAVIGATOR_TREE, "[, Simulation, Run Simulation]", 10, false); // u (O, ch)
+unMinimizeFrame(PAResourceOtoP.PAViews_OBJECTS, "Objects"); // aw
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+unMinimizeFrame(PAResourceOtoP.PAViews_SOURCES, "Sources"); // aw
+selectTree(PAResourceEtoH.FlowNavigatorTreePanel_FLOW_NAVIGATOR_TREE, "[, Simulation, Run Simulation]", 10, false); // u (O, ch)
+selectMenuItem(PAResourceCommand.PACommandNames_SIMULATION_RUN_BEHAVIORAL, "Run Behavioral Simulation"); // ac (ai, ch)
+// Run Command: PAResourceCommand.PACommandNames_SIMULATION_RUN_BEHAVIORAL
+// an (ch): Save Project: addNotify
+selectButton(PAResourceQtoS.SaveProjectUtils_SAVE, "Save"); // a (an)
+// bv (ch):  Save Constraints : addNotify
+// TclEventType: DG_GRAPH_STALE
+// e (ch):  Run Simulation : addNotify
+dismissDialog("Save Project"); // an (ch)
+// TclEventType: DG_GRAPH_STALE
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: LAUNCH_SIM
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: LAUNCH_SIM
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: DG_ANALYSIS_MSG_RESET
+// Tcl Message: launch_simulation 
+// TclEventType: DG_GRAPH_GENERATED
+// TclEventType: FILE_SET_OPTIONS_CHANGE
+// TclEventType: DG_ANALYSIS_MSG_RESET
+// Tcl Message: INFO: [Vivado 12-5682] Launching behavioral simulation in 'C:/Users/User/Documents/GitHub/UniMed_new/Nanoprocessor/Nanoprocessor.sim/sim_1/behav/xsim' INFO: [SIM-utils-51] Simulation object is 'sim_1' 
+// TclEventType: DG_GRAPH_GENERATED
+// Tcl Message: INFO: [SIM-utils-54] Inspecting design source files for 'Add_Sub_4_bit_TB' in fileset 'sim_1'... INFO: [USF-XSim-97] Finding global include files... INFO: [USF-XSim-98] Fetching design files from 'sim_1'... INFO: [USF-XSim-2] XSim::Compile design INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'C:/Users/User/Documents/GitHub/UniMed_new/Nanoprocessor/Nanoprocessor.sim/sim_1/behav/xsim' 
+// TclEventType: LAUNCH_SIM_LOG
+// Tcl Message: INFO: [USF-XSim-69] 'compile' step finished in '1' seconds INFO: [USF-XSim-3] XSim::Elaborate design INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'C:/Users/User/Documents/GitHub/UniMed_new/Nanoprocessor/Nanoprocessor.sim/sim_1/behav/xsim' 
+// TclEventType: LAUNCH_SIM
+// Tcl Message: Built simulation snapshot Add_Sub_4_bit_TB_behav  ****** Webtalk v2018.1 (64-bit)   **** SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018   **** IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018     ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.  source C:/Users/User/Documents/GitHub/UniMed_new/Nanoprocessor/Nanoprocessor.sim/sim_1/behav/xsim/xsim.dir/Add_Sub_4_bit_TB_behav/webtalk/xsim_webtalk.tcl -notrace INFO: [Common 17-206] Exiting Webtalk at Wed Apr 29 22:09:09 2026... 
+// Tcl Message: INFO: [USF-XSim-69] 'elaborate' step finished in '3' seconds INFO: [USF-XSim-4] XSim::Simulate design INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'C:/Users/User/Documents/GitHub/UniMed_new/Nanoprocessor/Nanoprocessor.sim/sim_1/behav/xsim' INFO: [USF-XSim-98] *** Running xsim 
+// Tcl Message:    with args "Add_Sub_4_bit_TB_behav -key {Behavioral:sim_1:Functional:Add_Sub_4_bit_TB} -tclbatch {Add_Sub_4_bit_TB.tcl} -log {simulate.log}" 
+// Tcl Message: INFO: [USF-XSim-8] Loading simulator feature 
+// Tcl Message: Vivado Simulator 2018.1 
+// TclEventType: SIMULATION_CREATE_SIMULATION_OBJECT
+// TclEventType: SIMULATION_UPDATE_SIMULATION_STATE
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_OPEN_WCFG
+// Waveform: addNotify
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// HMemoryUtils.trashcanNow. Engine heap size: 1,652 MB. GUI used memory: 104 MB. Current time: 4/29/26 10:09:11 PM IST
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: SIMULATION_UPDATE_SIMULATION_STATE
+// TclEventType: SIMULATION_CLEAR_CURRENT_LINE
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: SIMULATION_UPDATE_LATEST_TIME
+// TclEventType: SIMULATION_OBJECT_TREE_RESTORED
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: SIMULATION_UPDATE_LATEST_TIME
+// TclEventType: SIMULATION_CURRENT_SCOPE_CHANGED
+// TclEventType: SIMULATION_CURRENT_STACK_CHANGED
+// TclEventType: SIMULATION_UPDATE_STACK_FRAMES
+// TclEventType: SIMULATION_CURRENT_STACK_FRAME_CHANGED
+// TclEventType: SIMULATION_UPDATE_LOCALS
+// TclEventType: SIMULATION_UPDATE_OBJECT_TREE
+// TclEventType: SIMULATION_UPDATE_SIMULATION_STATE
+// Tcl Message: Time resolution is 1 ps 
+// Tcl Message: source Add_Sub_4_bit_TB.tcl 
+// Tcl Message: # set curr_wave [current_wave_config] # if { [string length $curr_wave] == 0 } { #   if { [llength [get_objects]] > 0} { #     add_wave / #     set_property needs_save false [current_wave_config] #   } else { #      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console." #   } # } # run 1000ns 
+// Tcl Message: INFO: [USF-XSim-96] XSim completed. Design snapshot 'Add_Sub_4_bit_TB_behav' loaded. INFO: [USF-XSim-97] XSim simulation ran for 1000ns 
+// Tcl Message: launch_simulation: Time (s): cpu = 00:00:02 ; elapsed = 00:00:08 . Memory (MB): peak = 1840.414 ; gain = 5.996 
+// 'd' command handler elapsed time: 9 seconds
+dismissDialog("Run Simulation"); // e (ch)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+maximizeView(PAResourceOtoP.PAViews_BASE_WORKSPACE, "BaseWorkspace"); // O (Q, ch)
+// HMemoryUtils.trashcanNow. Engine heap size: 1,652 MB. GUI used memory: 92 MB. Current time: 4/29/26 10:09:15 PM IST
+expandTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, tb_A_AS[3:0]]", 0); // a (s, ch)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+selectButton(RDIResource.GraphicalView_ZOOM_FIT, "Waveform Viewer_zoom_fit"); // B (f, ch)
+expandTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, tb_B_AS[3:0]]", 5); // a (s, ch)
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// HMemoryUtils.trashcanNow. Engine heap size: 1,652 MB. GUI used memory: 92 MB. Current time: 4/29/26 10:09:21 PM IST
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+expandTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, tb_S_AS[3:0]]", 11); // a (s, ch)
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, tb_A_AS[3:0]]", 0, true, false, false, false, true, false); // a (s, ch) - Popup Trigger - Node
+selectMenu((HResource) null, "Name"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Waveform Style"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Signal Color"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Radix"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Radix"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Radix"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Signal Color"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Waveform Style"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Name"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Waveform Style"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Signal Color"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Radix"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Radix"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenuItem((HResource) null, "Unsigned Decimal"); // Q (ch, Popup.HeavyWeightWindow)
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, tb_B_AS[3:0]]", 5, true, false, false, false, true, false); // a (s, ch) - Popup Trigger - Node
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, tb_B_AS[3:0]]", 5, true, false, false, false, true, false); // a (s, ch) - Popup Trigger - Node
+// HMemoryUtils.trashcanNow. Engine heap size: 1,652 MB. GUI used memory: 93 MB. Current time: 4/29/26 10:09:30 PM IST
+selectMenu((HResource) null, "Name"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Waveform Style"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Signal Color"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Radix"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Radix"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenuItem((HResource) null, "Unsigned Decimal"); // Q (ch, Popup.HeavyWeightWindow)
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+selectTree(RDIResource.WaveformNameTree_WAVEFORM_NAME_TREE, "[true, tb_S_AS[3:0]]", 11, true, false, false, false, true, false); // a (s, ch) - Popup Trigger - Node
+selectMenu((HResource) null, "Name"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Waveform Style"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Signal Color"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Radix"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenu((HResource) null, "Radix"); // Z (ai, Popup.HeavyWeightWindow)
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+selectMenu((HResource) null, "Radix"); // Z (ai, Popup.HeavyWeightWindow)
+selectMenuItem((HResource) null, "Unsigned Decimal"); // Q (ch, Popup.HeavyWeightWindow)
+// TclEventType: WAVEFORM_MODEL_EVENT
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_TITLE
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// Elapsed time: 14 seconds
+selectGraphicalView(RDIResource.RDIViews_WAVEFORM_VIEWER, 39, -35); // n (o, ch)
+selectGraphicalView(RDIResource.RDIViews_WAVEFORM_VIEWER, 88, 34); // n (o, ch)
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+selectGraphicalView(RDIResource.RDIViews_WAVEFORM_VIEWER, 199, 38); // n (o, ch)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// HMemoryUtils.trashcanNow. Engine heap size: 1,652 MB. GUI used memory: 92 MB. Current time: 4/29/26 10:09:57 PM IST
+selectGraphicalView(RDIResource.RDIViews_WAVEFORM_VIEWER, 322, 36); // n (o, ch)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+selectGraphicalView(RDIResource.RDIViews_WAVEFORM_VIEWER, 365, 45); // n (o, ch)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+selectGraphicalView(RDIResource.RDIViews_WAVEFORM_VIEWER, 441, 40); // n (o, ch)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// HMemoryUtils.trashcanNow. Engine heap size: 1,652 MB. GUI used memory: 92 MB. Current time: 4/29/26 10:10:07 PM IST
+selectGraphicalView(RDIResource.RDIViews_WAVEFORM_VIEWER, 555, 43); // n (o, ch)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+selectGraphicalView(RDIResource.RDIViews_WAVEFORM_VIEWER, 566, 46); // n (o, ch)
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// HMemoryUtils.trashcanNow. Engine heap size: 1,652 MB. GUI used memory: 92 MB. Current time: 4/29/26 10:10:11 PM IST
+selectGraphicalView(RDIResource.RDIViews_WAVEFORM_VIEWER, 737, 81); // n (o, ch)
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
+// TclEventType: WAVEFORM_UPDATE_COMMANDS
+// TclEventType: WAVEFORM_UPDATE_WAVEFORM
