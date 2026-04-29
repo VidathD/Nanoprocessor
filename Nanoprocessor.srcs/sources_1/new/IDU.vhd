@@ -46,12 +46,20 @@ entity IDU is
 end IDU;
 
 architecture Behavioral of IDU is
-signal ICode : std_logic_vector (1 downto 0):=Inst(11 downto 10);
-
-
+    signal OpCode : std_logic_vector (1 downto 0) := Inst(11 downto 10);
+    signal Reg : M := Inst(9 downto 7);
+    signal RegB: M := Inst (6 downto 4);
+    signal Data : DT := Inst(3 downto 0);
 
 begin
-    
-    
+    process begin
+        if OpCode = "01" then
+            LoadSel<='1';
+            IVal<=Data;
+            RegEn<=Reg;
+            
+        end if;
+    end process;
 
 end Behavioral;
+
