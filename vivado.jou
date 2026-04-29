@@ -1,0 +1,25 @@
+#-----------------------------------------------------------
+# Vivado v2018.1 (64-bit)
+# SW Build 2188600 on Wed Apr  4 18:40:38 MDT 2018
+# IP Build 2185939 on Wed Apr  4 20:55:05 MDT 2018
+# Start of session at: Wed Apr 29 22:58:31 2026
+# Process ID: 29812
+# Current directory: D:/CODD Labs/Nanoprocessor
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent30580 D:\CODD Labs\Nanoprocessor\Nanoprocessor.xpr
+# Log file: D:/CODD Labs/Nanoprocessor/vivado.log
+# Journal file: D:/CODD Labs/Nanoprocessor\vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project {D:/CODD Labs/Nanoprocessor/Nanoprocessor.xpr}
+update_compile_order -fileset sources_1
+set_property SOURCE_SET sources_1 [get_filesets sim_1]
+close [ open {D:/CODD Labs/Nanoprocessor/Nanoprocessor.srcs/sim_1/new/TB_HA.vhd} w ]
+add_files -fileset sim_1 {{D:/CODD Labs/Nanoprocessor/Nanoprocessor.srcs/sim_1/new/TB_HA.vhd}}
+close [ open {D:/CODD Labs/Nanoprocessor/Nanoprocessor.srcs/sim_1/new/TB_RCA_3.vhd} w ]
+add_files -fileset sim_1 {{D:/CODD Labs/Nanoprocessor/Nanoprocessor.srcs/sim_1/new/TB_RCA_3.vhd}}
+close [ open {D:/CODD Labs/Nanoprocessor/Nanoprocessor.srcs/sim_1/new/TB_FA.vhd} w ]
+add_files -fileset sim_1 {{D:/CODD Labs/Nanoprocessor/Nanoprocessor.srcs/sim_1/new/TB_FA.vhd}}
+update_compile_order -fileset sim_1
+close [ open {D:/CODD Labs/Nanoprocessor/Nanoprocessor.srcs/sources_1/new/Program_Counter.vhd} w ]
+add_files {{D:/CODD Labs/Nanoprocessor/Nanoprocessor.srcs/sources_1/new/Program_Counter.vhd}}
+update_compile_order -fileset sources_1
