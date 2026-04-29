@@ -23,7 +23,7 @@ eval( EAInclude(ISEJScriptLib) );
 
 
 ISEStep( "vivado",
-         "-log Add_Sub_4_bit.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source Add_Sub_4_bit.tcl" );
+         "-log Program_ROM.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source Program_ROM.tcl" );
 
 
 

@@ -1,0 +1,4 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/User/Documents/GitHub/UniMed_new/Nanoprocessor/Nanoprocessor.srcs/sources_1/new/Program_ROM.vhd" into library xil_defaultlib
+INFO: [VRFC 10-307] analyzing entity Program_ROM
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/User/Documents/GitHub/UniMed_new/Nanoprocessor/Nanoprocessor.srcs/sim_1/new/Program_ROM_TB.vhd" into library xil_defaultlib
+INFO: [VRFC 10-307] analyzing entity Program_ROM_TB

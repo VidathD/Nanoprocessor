@@ -1,106 +1,160 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7a35tcpg236-1" LaunchTime="1776764017">
-  <File Type="PWROPT-DCP" Name="Add_Sub_4_bit_pwropt.dcp"/>
-  <File Type="ROUTE-PWR" Name="Add_Sub_4_bit_power_routed.rpt"/>
-  <File Type="PA-TCL" Name="Add_Sub_4_bit.tcl"/>
-  <File Type="ROUTE-PWR-SUM" Name="Add_Sub_4_bit_power_summary_routed.pb"/>
-  <File Type="REPORTS-TCL" Name="Add_Sub_4_bit_reports.tcl"/>
-  <File Type="BG-DRC" Name="Add_Sub_4_bit.drc"/>
-  <File Type="OPT-METHODOLOGY-DRC" Name="Add_Sub_4_bit_methodology_drc_opted.rpt"/>
-  <File Type="INIT-TIMING" Name="Add_Sub_4_bit_timing_summary_init.rpt"/>
-  <File Type="OPT-HWDEF" Name="Add_Sub_4_bit.hwdef"/>
-  <File Type="OPT-DCP" Name="Add_Sub_4_bit_opt.dcp"/>
-  <File Type="OPT-DRC" Name="Add_Sub_4_bit_drc_opted.rpt"/>
-  <File Type="OPT-TIMING" Name="Add_Sub_4_bit_timing_summary_opted.rpt"/>
-  <File Type="PWROPT-DRC" Name="Add_Sub_4_bit_drc_pwropted.rpt"/>
-  <File Type="PWROPT-TIMING" Name="Add_Sub_4_bit_timing_summary_pwropted.rpt"/>
-  <File Type="PLACE-DCP" Name="Add_Sub_4_bit_placed.dcp"/>
-  <File Type="PLACE-IO" Name="Add_Sub_4_bit_io_placed.rpt"/>
-  <File Type="PLACE-CLK" Name="Add_Sub_4_bit_clock_utilization_placed.rpt"/>
-  <File Type="PLACE-UTIL" Name="Add_Sub_4_bit_utilization_placed.rpt"/>
-  <File Type="PLACE-UTIL-PB" Name="Add_Sub_4_bit_utilization_placed.pb"/>
-  <File Type="PLACE-CTRL" Name="Add_Sub_4_bit_control_sets_placed.rpt"/>
-  <File Type="PLACE-SIMILARITY" Name="Add_Sub_4_bit_incremental_reuse_placed.rpt"/>
-  <File Type="PLACE-PRE-SIMILARITY" Name="Add_Sub_4_bit_incremental_reuse_pre_placed.rpt"/>
-  <File Type="PLACE-TIMING" Name="Add_Sub_4_bit_timing_summary_placed.rpt"/>
-  <File Type="POSTPLACE-PWROPT-DCP" Name="Add_Sub_4_bit_postplace_pwropt.dcp"/>
-  <File Type="POSTPLACE-PWROPT-TIMING" Name="Add_Sub_4_bit_timing_summary_postplace_pwropted.rpt"/>
-  <File Type="PHYSOPT-DCP" Name="Add_Sub_4_bit_physopt.dcp"/>
-  <File Type="PHYSOPT-DRC" Name="Add_Sub_4_bit_drc_physopted.rpt"/>
-  <File Type="BG-BIT" Name="Add_Sub_4_bit.bit"/>
-  <File Type="PHYSOPT-TIMING" Name="Add_Sub_4_bit_timing_summary_physopted.rpt"/>
-  <File Type="ROUTE-ERROR-DCP" Name="Add_Sub_4_bit_routed_error.dcp"/>
-  <File Type="ROUTE-DCP" Name="Add_Sub_4_bit_routed.dcp"/>
-  <File Type="ROUTE-BLACKBOX-DCP" Name="Add_Sub_4_bit_routed_bb.dcp"/>
-  <File Type="ROUTE-DRC" Name="Add_Sub_4_bit_drc_routed.rpt"/>
-  <File Type="ROUTE-DRC-PB" Name="Add_Sub_4_bit_drc_routed.pb"/>
-  <File Type="BITSTR-MSK" Name="Add_Sub_4_bit.msk"/>
-  <File Type="ROUTE-DRC-RPX" Name="Add_Sub_4_bit_drc_routed.rpx"/>
-  <File Type="BG-BGN" Name="Add_Sub_4_bit.bgn"/>
-  <File Type="ROUTE-METHODOLOGY-DRC" Name="Add_Sub_4_bit_methodology_drc_routed.rpt"/>
-  <File Type="BITSTR-RBT" Name="Add_Sub_4_bit.rbt"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="Add_Sub_4_bit_methodology_drc_routed.rpx"/>
-  <File Type="BG-BIN" Name="Add_Sub_4_bit.bin"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="Add_Sub_4_bit_methodology_drc_routed.pb"/>
-  <File Type="ROUTE-PWR-RPX" Name="Add_Sub_4_bit_power_routed.rpx"/>
-  <File Type="ROUTE-STATUS" Name="Add_Sub_4_bit_route_status.rpt"/>
-  <File Type="ROUTE-STATUS-PB" Name="Add_Sub_4_bit_route_status.pb"/>
-  <File Type="ROUTE-TIMINGSUMMARY" Name="Add_Sub_4_bit_timing_summary_routed.rpt"/>
-  <File Type="ROUTE-TIMING-PB" Name="Add_Sub_4_bit_timing_summary_routed.pb"/>
-  <File Type="ROUTE-TIMING-RPX" Name="Add_Sub_4_bit_timing_summary_routed.rpx"/>
-  <File Type="ROUTE-SIMILARITY" Name="Add_Sub_4_bit_incremental_reuse_routed.rpt"/>
-  <File Type="RDI-RDI" Name="Add_Sub_4_bit.vdi"/>
-  <File Type="ROUTE-CLK" Name="Add_Sub_4_bit_clock_utilization_routed.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-DCP" Name="Add_Sub_4_bit_postroute_physopt.dcp"/>
-  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="Add_Sub_4_bit_postroute_physopt_bb.dcp"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="Add_Sub_4_bit_timing_summary_postroute_physopted.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="Add_Sub_4_bit_timing_summary_postroute_physopted.pb"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="Add_Sub_4_bit_timing_summary_postroute_physopted.rpx"/>
-  <File Type="BITSTR-NKY" Name="Add_Sub_4_bit.nky"/>
-  <File Type="BITSTR-BMM" Name="Add_Sub_4_bit_bd.bmm"/>
-  <File Type="BITSTR-MMI" Name="Add_Sub_4_bit.mmi"/>
+<GenRun Id="impl_1" LaunchPart="xc7a35tcpg236-1" LaunchTime="1777474984">
+  <File Type="PWROPT-DCP" Name="Program_ROM_pwropt.dcp"/>
+  <File Type="ROUTE-PWR" Name="Program_ROM_power_routed.rpt"/>
+  <File Type="PA-TCL" Name="Program_ROM.tcl"/>
+  <File Type="ROUTE-PWR-SUM" Name="Program_ROM_power_summary_routed.pb"/>
+  <File Type="REPORTS-TCL" Name="Program_ROM_reports.tcl"/>
+  <File Type="BG-DRC" Name="Program_ROM.drc"/>
+  <File Type="OPT-METHODOLOGY-DRC" Name="Program_ROM_methodology_drc_opted.rpt"/>
+  <File Type="INIT-TIMING" Name="Program_ROM_timing_summary_init.rpt"/>
+  <File Type="OPT-HWDEF" Name="Program_ROM.hwdef"/>
+  <File Type="OPT-DCP" Name="Program_ROM_opt.dcp"/>
+  <File Type="OPT-DRC" Name="Program_ROM_drc_opted.rpt"/>
+  <File Type="OPT-TIMING" Name="Program_ROM_timing_summary_opted.rpt"/>
+  <File Type="PWROPT-DRC" Name="Program_ROM_drc_pwropted.rpt"/>
+  <File Type="PWROPT-TIMING" Name="Program_ROM_timing_summary_pwropted.rpt"/>
+  <File Type="PLACE-DCP" Name="Program_ROM_placed.dcp"/>
+  <File Type="PLACE-IO" Name="Program_ROM_io_placed.rpt"/>
+  <File Type="PLACE-CLK" Name="Program_ROM_clock_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL" Name="Program_ROM_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL-PB" Name="Program_ROM_utilization_placed.pb"/>
+  <File Type="PLACE-CTRL" Name="Program_ROM_control_sets_placed.rpt"/>
+  <File Type="PLACE-SIMILARITY" Name="Program_ROM_incremental_reuse_placed.rpt"/>
+  <File Type="PLACE-PRE-SIMILARITY" Name="Program_ROM_incremental_reuse_pre_placed.rpt"/>
+  <File Type="PLACE-TIMING" Name="Program_ROM_timing_summary_placed.rpt"/>
+  <File Type="POSTPLACE-PWROPT-DCP" Name="Program_ROM_postplace_pwropt.dcp"/>
+  <File Type="POSTPLACE-PWROPT-TIMING" Name="Program_ROM_timing_summary_postplace_pwropted.rpt"/>
+  <File Type="PHYSOPT-DCP" Name="Program_ROM_physopt.dcp"/>
+  <File Type="PHYSOPT-DRC" Name="Program_ROM_drc_physopted.rpt"/>
+  <File Type="BG-BIT" Name="Program_ROM.bit"/>
+  <File Type="PHYSOPT-TIMING" Name="Program_ROM_timing_summary_physopted.rpt"/>
+  <File Type="ROUTE-ERROR-DCP" Name="Program_ROM_routed_error.dcp"/>
+  <File Type="ROUTE-DCP" Name="Program_ROM_routed.dcp"/>
+  <File Type="ROUTE-BLACKBOX-DCP" Name="Program_ROM_routed_bb.dcp"/>
+  <File Type="ROUTE-DRC" Name="Program_ROM_drc_routed.rpt"/>
+  <File Type="ROUTE-DRC-PB" Name="Program_ROM_drc_routed.pb"/>
+  <File Type="BITSTR-MSK" Name="Program_ROM.msk"/>
+  <File Type="ROUTE-DRC-RPX" Name="Program_ROM_drc_routed.rpx"/>
+  <File Type="BG-BGN" Name="Program_ROM.bgn"/>
+  <File Type="ROUTE-METHODOLOGY-DRC" Name="Program_ROM_methodology_drc_routed.rpt"/>
+  <File Type="BITSTR-RBT" Name="Program_ROM.rbt"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="Program_ROM_methodology_drc_routed.rpx"/>
+  <File Type="BG-BIN" Name="Program_ROM.bin"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="Program_ROM_methodology_drc_routed.pb"/>
+  <File Type="ROUTE-PWR-RPX" Name="Program_ROM_power_routed.rpx"/>
+  <File Type="ROUTE-STATUS" Name="Program_ROM_route_status.rpt"/>
+  <File Type="ROUTE-STATUS-PB" Name="Program_ROM_route_status.pb"/>
+  <File Type="ROUTE-TIMINGSUMMARY" Name="Program_ROM_timing_summary_routed.rpt"/>
+  <File Type="ROUTE-TIMING-PB" Name="Program_ROM_timing_summary_routed.pb"/>
+  <File Type="ROUTE-TIMING-RPX" Name="Program_ROM_timing_summary_routed.rpx"/>
+  <File Type="ROUTE-SIMILARITY" Name="Program_ROM_incremental_reuse_routed.rpt"/>
+  <File Type="RDI-RDI" Name="Program_ROM.vdi"/>
+  <File Type="ROUTE-CLK" Name="Program_ROM_clock_utilization_routed.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-DCP" Name="Program_ROM_postroute_physopt.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="Program_ROM_postroute_physopt_bb.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="Program_ROM_timing_summary_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="Program_ROM_timing_summary_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="Program_ROM_timing_summary_postroute_physopted.rpx"/>
+  <File Type="BITSTR-NKY" Name="Program_ROM.nky"/>
+  <File Type="BITSTR-BMM" Name="Program_ROM_bd.bmm"/>
+  <File Type="BITSTR-MMI" Name="Program_ROM.mmi"/>
   <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
-  <File Type="BITSTR-LTX" Name="Add_Sub_4_bit.ltx"/>
-  <File Type="BITSTR-SYSDEF" Name="Add_Sub_4_bit.sysdef"/>
+  <File Type="BITSTR-LTX" Name="Program_ROM.ltx"/>
+  <File Type="BITSTR-SYSDEF" Name="Program_ROM.sysdef"/>
   <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1">
     <Filter Type="Srcs"/>
-    <File Path="$PSRCDIR/sources_1/imports/new/FA.vhd">
+    <File Path="$PSRCDIR/sources_1/new/Program_ROM.vhd">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../../../Desktop/Vivado/Nanoprocesor/Nanoprocesor.srcs/sources_1/new/FA.vhd"/>
-        <Attr Name="ImportTime" Val="1771331427"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/Nanoprocessor.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/new/Decoder_2_to_4.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../Labs/Lab4/Lab4.srcs/sources_1/new/Decoder_2_to_4.vhd"/>
+        <Attr Name="ImportTime" Val="1771912783"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/new/Decoder_3_to_8.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="ImportPath" Val="$PPRDIR/../Labs/Lab4/Lab4.srcs/sources_1/new/Decoder_3_to_8.vhd"/>
+        <Attr Name="ImportTime" Val="1771917375"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/RegBank.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/DReg.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
     <File Path="$PSRCDIR/sources_1/imports/new/HA.vhd">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../../../Desktop/Vivado/Nanoprocesor/Nanoprocesor.srcs/sources_1/new/HA.vhd"/>
-        <Attr Name="ImportTime" Val="1771330830"/>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/new/FA.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
     <File Path="$PSRCDIR/sources_1/imports/new/RCA_4.vhd">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../../../Desktop/Vivado/Nanoprocesor/Nanoprocesor.srcs/sources_1/new/RCA_4.vhd"/>
-        <Attr Name="ImportTime" Val="1776763612"/>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
     <File Path="$PSRCDIR/sources_1/imports/new/Add_Sub_4_bit.vhd">
       <FileInfo>
-        <Attr Name="ImportPath" Val="$PPRDIR/../../../../Desktop/Vivado/Nanoprocesor/Nanoprocesor.srcs/sources_1/new/Add_Sub_4_bit.vhd"/>
-        <Attr Name="ImportTime" Val="1776763263"/>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/Buses.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/IDU.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="Add_Sub_4_bit"/>
-      <Option Name="TopAutoSet" Val="TRUE"/>
+      <Option Name="TopModule" Val="Program_ROM"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">
