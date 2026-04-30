@@ -62,6 +62,16 @@ begin
         S => S, Y => Y
     );
 
+
+--index
+-- 240139A --11 1010 1010 0000 1011
+-- 240177L --11 1010 1010 0011 0001
+-- 240143F --11 1010 1010 0000 1111
+-- 240142C --11 1010 1010 0000 1110
+--We use last 3 bits of indexes of 4 members
+--last 3 bits {011, 001, 111, 110}
+
+
     -- Stimulus process
     stim_proc: process
     begin
@@ -76,14 +86,15 @@ begin
         D7 <= "0111"; -- 7
 
         -- Loop through all 8 possible select values
-        S <= "000"; wait for 100 ns; -- Should output D0 (0000)
+        S <= "011"; wait for 100 ns; -- Should output D0 (0000)
         S <= "001"; wait for 100 ns; -- Should output D1 (0001)
-        S <= "010"; wait for 100 ns; -- Should output D2 (0010)
-        S <= "011"; wait for 100 ns; -- Should output D3 (0011)
-        S <= "100"; wait for 100 ns; -- Should output D4 (0100)
-        S <= "101"; wait for 100 ns; -- Should output D5 (0101)
-        S <= "110"; wait for 100 ns; -- Should output D6 (0110)
-        S <= "111"; wait for 100 ns; -- Should output D7 (0111)
+        S <= "111"; wait for 100 ns; -- Should output D2 (0010)
+        S <= "110"; wait for 100 ns; -- Should output D3 (0011)
+        
+        --S <= "100"; wait for 100 ns; -- Should output D4 (0100)
+        --S <= "101"; wait for 100 ns; -- Should output D5 (0101)
+        --S <= "110"; wait for 100 ns; -- Should output D6 (0110)
+        --S <= "111"; wait for 100 ns; -- Should output D7 (0111)
 
         wait;
     end process;
