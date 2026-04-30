@@ -45,8 +45,8 @@ begin
     process (Clk_in) begin
         if rising_edge(Clk_in) then
             count <= count + 1;               -- Increment counter
-           -- if(count = 50000000) then   
-           if(count = 5) then
+            if(count = 50000000) then   
+--           if(count = 5) then
                 clk_status <= not clk_status; -- Invert clock status
                 Clk_out <= clk_status;
                 count <= 1;                   -- Reset counter

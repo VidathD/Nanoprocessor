@@ -49,5 +49,5 @@ set_property PACKAGE_PIN W4 [get_ports {anode[3]}]
 
 
 ##Buttons
-set_property PACKAGE_PIN U18 [get_ports Rest]
-	set_property IOSTANDARD LVCMOS33 [get_ports Rest]
+set_property PACKAGE_PIN U18 [get_ports Reset]
+	set_property IOSTANDARD LVCMOS33 [get_ports Reset]
