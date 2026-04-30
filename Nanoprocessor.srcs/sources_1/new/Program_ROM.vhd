@@ -42,7 +42,7 @@ architecture Behavioral of Program_ROM is
 type rom_type is array (0 to 7) of std_logic_vector(11 downto 0);
 
 signal instruction_ROM : rom_type := (
-     "101110000001", -- ROM 0: MOVI R7, 1  (Start sum in R7 = 1)
+     "101110000001", -- ROM 0: MOVI R7, 1  (Start in R7 = 1)
      "100010000010", -- ROM 1: MOVI R1, 2  (Store 2 in R1)
      "001110010000", -- ROM 2: ADD R7, R1  (R7 = 1 + 2 = 3)
      "011110010000", -- ROM 3: SUB R7, R1  (R7 = 3 - 2 = 1)  
