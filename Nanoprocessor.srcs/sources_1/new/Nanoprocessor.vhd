@@ -119,11 +119,11 @@ architecture Behavioral of Nanoprocessor is
                clk_out : out SL);
     end component;
     
-    component PC
-        Port ( Clk : in STD_LOGIC;
-               Res : in STD_LOGIC;
-               AddrIn : in STD_LOGIC_VECTOR (2 downto 0);
-               AddrOut : out STD_LOGIC_VECTOR (2 downto 0));
+    component Program_Counter
+        Port ( Clk : in SL;
+               Res : in SL;
+               D : in M;
+               Q : out M);
     end component;
     
 signal s_clk : SL;
@@ -236,10 +236,10 @@ begin
         clk_out=>s_clk
     );
 
-    PC_0 : PC port map (
+    PC_0 : Program_Counter port map (
         Clk=>s_clk,
         Res=>Reset,
-        AddrIn=>InstPos,
-        AddrOut=>IAddr
+        D=>InstPos,
+        Q=>IAddr
     );
 end Behavioral;
