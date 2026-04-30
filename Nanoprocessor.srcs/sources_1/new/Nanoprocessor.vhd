@@ -126,6 +126,20 @@ architecture Behavioral of Nanoprocessor is
                Q : out M);
     end component;
     
+    component RCA_3
+        Port ( A0 : in STD_LOGIC;
+               A1 : in STD_LOGIC;
+               A2 : in STD_LOGIC;
+               B0 : in STD_LOGIC;
+               B1 : in STD_LOGIC;
+               B2 : in STD_LOGIC;
+               C_in : in STD_LOGIC;
+               S0 : out STD_LOGIC;
+               S1 : out STD_LOGIC;
+               S2 : out STD_LOGIC;
+               C_out : out STD_LOGIC); 
+    end component;
+    
 signal s_clk : SL;
 signal Ins : I;
 signal IAddr : M;
@@ -143,10 +157,7 @@ signal JumpAddr : M;
 signal JumpFlag : SL;
 signal InstPos : M;
 signal InstInc : M;
-
-
-
-
+signal InstIncCarry : SL;
 
 begin
     anode<="1110";
@@ -241,5 +252,19 @@ begin
         Res=>Reset,
         D=>InstPos,
         Q=>IAddr
+    );
+    
+    PC_Inc : RCA_3 port map (
+        A0=>IAddr(0),
+        A1=>IAddr(1),
+        A2=>IAddr(2),
+        B0=>'1',
+        B1=>'0',
+        B2=>'0',
+        S0=>InstInc(0),
+        S1=>InstInc(1),
+        S2=>InstInc(2),
+        C_out=>InstIncCarry,
+        C_in=>'0'
     );
 end Behavioral;

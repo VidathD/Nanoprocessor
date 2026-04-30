@@ -32,17 +32,17 @@ use IEEE.STD_LOGIC_1164.ALL;
 --use UNISIM.VComponents.all;
 
 entity RCA_3 is
-  Port ( A0 : in STD_LOGIC;
-       A1 : in STD_LOGIC;
-       A2 : in STD_LOGIC;
-       B0 : in STD_LOGIC;
-       B1 : in STD_LOGIC;
-       B2 : in STD_LOGIC;
-       C_in : in STD_LOGIC;
-       S0 : out STD_LOGIC;
-       S1 : out STD_LOGIC;
-       S2 : out STD_LOGIC;
-       C_out : out STD_LOGIC); 
+    Port ( A0 : in STD_LOGIC;
+           A1 : in STD_LOGIC;
+           A2 : in STD_LOGIC;
+           B0 : in STD_LOGIC;
+           B1 : in STD_LOGIC;
+           B2 : in STD_LOGIC;
+           C_in : in STD_LOGIC;
+           S0 : out STD_LOGIC;
+           S1 : out STD_LOGIC;
+           S2 : out STD_LOGIC;
+           C_out : out STD_LOGIC); 
 end RCA_3;
 
 architecture Behavioral of RCA_3 is
