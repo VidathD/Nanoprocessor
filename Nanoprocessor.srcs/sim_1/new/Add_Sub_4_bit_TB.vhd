@@ -70,34 +70,39 @@ begin
     process
     begin
      
+        --index 240139A --11 1010 1010 0000 1011
+             -- 240177L --11 1010 1010 0011 0001
+             -- 240143F --11 1010 1010 0000 1111
+             -- 240142C --11 1010 1010 0000 1110
+             
         --Addition
         tb_CTRL <= '0'; 
 
-        tb_A_AS <= "0010"; 
-        tb_B_AS <= "0011";
+        tb_A_AS <= "1011"; 
+        tb_B_AS <= "0001";
         wait for 100 ns;   
 
-        tb_A_AS <= "0111"; 
-        tb_B_AS <= "0001"; 
+        tb_A_AS <= "1111"; 
+        tb_B_AS <= "1110"; 
         wait for 100 ns;   
 
         tb_A_AS <= "0000"; 
-        tb_B_AS <= "0000"; 
+        tb_B_AS <= "0011"; 
         wait for 100 ns;
         
         --Substraction
         tb_CTRL <= '1'; 
         
-        tb_A_AS <= "0101"; 
-        tb_B_AS <= "0010"; 
+        tb_A_AS <= "1010"; 
+        tb_B_AS <= "1010"; 
         wait for 100 ns;   
 
-        tb_A_AS <= "0111"; 
-        tb_B_AS <= "0100"; 
+        tb_A_AS <= "1011"; 
+        tb_B_AS <= "0001"; 
         wait for 100 ns;  
 
-        tb_A_AS <= "0011"; 
-        tb_B_AS <= "0011"; 
+        tb_A_AS <= "1111"; 
+        tb_B_AS <= "1110"; 
         wait for 100 ns;   
 
 
