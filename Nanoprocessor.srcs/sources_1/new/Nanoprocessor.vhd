@@ -34,7 +34,7 @@ use work.buses.all;
 
 entity Nanoprocessor is
     Port ( Clk : in SL;
-           Rest : in SL;
+           Reset : in SL;
            Zero : out SL;
            Overflow : out SL;
            Led : out DT;
@@ -46,20 +46,20 @@ end Nanoprocessor;
 architecture Behavioral of Nanoprocessor is
     component Add_Sub_4_bit
         Port(
-            A_AS     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
-            B_AS     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
-            CTRL     : in STD_LOGIC;
-            S_AS     : out STD_LOGIC_VECTOR(3 DOWNTO 0);
-            Zero     : out STD_LOGIC;
-            OverFlow : out STD_LOGIC
+            A_AS     : in DT;
+            B_AS     : in DT;
+            CTRL     : in SL;
+            S_AS     : out DT;
+            Zero     : out SL;
+            OverFlow : out SL
         );
     end component;
     
     component RegBank
         Port ( RegSel : in M;
                D : in DT;
-               Res : in STD_LOGIC;
-               Clk : in STD_LOGIC;
+               Res : in SL;
+               Clk : in SL;
                RegVals : out DB);
     end component;
     
@@ -77,20 +77,169 @@ architecture Behavioral of Nanoprocessor is
     end component;
    
     component Program_ROM
-        Port ( address : in std_logic_vector (2 downto 0);
-               data : out std_logic_vector (11 downto 0)
+        Port ( address : in M;
+               data : out I
         );
     end component;
     
     component LUT_16_7
-        Port ( address : in STD_LOGIC_VECTOR (3 downto 0);
+        Port ( address : in DT;
                data : out STD_LOGIC_VECTOR (6 downto 0));
     end component;
     
+    component Mux_2_to_3
+        Port ( D0 : in M;
+           D1 : in M;
+           S : in SL;
+           Y : out M);
+    end component;
     
+    component Mux_2_to_4
+        Port ( D0 : in DT;
+               D1 : in DT;
+               S : in SL;
+               Y : out DT);
+    end component;
+    
+    component Mux_8_to_4
+        Port ( D0 : in DT;
+           D1 : in DT;
+           D2 : in DT;
+           D3 : in DT;
+           D4 : in DT;
+           D5 : in DT;
+           D6 : in DT;
+           D7 : in DT;
+           S : in M;
+           Y : out DT);
+    end component;
+    
+    component Slow_clk
+        Port ( clk_in : in SL;
+               clk_out : out SL);
+    end component;
+    
+    component PC
+        Port ( Clk : in STD_LOGIC;
+               Res : in STD_LOGIC;
+               AddrIn : in STD_LOGIC_VECTOR (2 downto 0);
+               AddrOut : out STD_LOGIC_VECTOR (2 downto 0));
+    end component;
+    
+signal s_clk : SL;
+signal Ins : I;
+signal IAddr : M;
+signal DBus : DB;
+signal RegSel : M;
+signal WData : DT;
+signal ZeroFlag : SL;
+signal AVal,BVal : DT;
+signal SubCtrl : SL;
+signal SumVal : DT;
+signal RegA,RegB,RegEn:M;
+signal IVal : DT;
+signal LoadSel : SL;
+signal JumpAddr : M;
+signal JumpFlag : SL;
+signal InstPos : M;
+signal InstInc : M;
+
+
+
+
 
 begin
     anode<="1110";
+    
+    AddSub : Add_Sub_4_bit port map (
+        A_AS=>AVal,
+        B_AS=>BVal,
+        CTRL=>SubCtrl,
+        S_AS=>SumVal,
+        Zero=>ZeroFlag,
+        OverFlow=>Overflow
+    );
+    
+    IDU_0 : IDU port map (
+        Inst=>Ins,
+        JumpCheck=>ZeroFlag,
+        JumpFlag=>JumpFlag,
+        JumpAddr=>JumpAddr,
+        RegEn=>RegEn,
+        LoadSel=>LoadSel,
+        IVal=>IVal,
+        A=>RegA,
+        B=>RegB,
+        SubCtrl=>SubCtrl   
+    );
+    
+    RegBank_0 : RegBank port map (
+        RegSel=>RegSel,
+        D=>WData,
+        Res=>Reset,
+        Clk=>s_clk,
+        RegVals=>DBus 
+    );
+    
+    S7_LUT : LUT_16_7 port map(
+        address => DBus(7),
+        data => S_7Seg
+    );
+    
+    Mux_A : Mux_8_to_4 port map (
+        D0=>Dbus(0),
+        D1=>Dbus(1),
+        D2=>Dbus(2),
+        D3=>Dbus(3),
+        D4=>Dbus(4),
+        D5=>Dbus(5),
+        D6=>Dbus(6),
+        D7=>Dbus(7),
+        S=>RegA,
+        Y=>AVal
+    );
+    
+    Mux_B : Mux_8_to_4 port map (
+        D0=>Dbus(0),
+        D1=>Dbus(1),
+        D2=>Dbus(2),
+        D3=>Dbus(3),
+        D4=>Dbus(4),
+        D5=>Dbus(5),
+        D6=>Dbus(6),
+        D7=>Dbus(7),
+        S=>RegB,
+        Y=>BVal
+    );
+    
+    PC_Mux : Mux_2_to_3 port map (
+        D0=>InstInc,
+        D1=>JumpAddr,
+        S=>JumpFlag,
+        Y=>InstPos
+    );
+    
+    Reg_Write_Mux : Mux_2_to_4 port map (
+        D0=>SumVal,
+        D1=>IVal,
+        S=>LoadSel,
+        Y=>WData
+    );
+    
+    P_ROM : Program_ROM port map (
+        address=>IAddr,
+        data=>Ins
+    );
+    
+    Slow_Clock : Slow_clk port map (
+        clk_in=>clk,
+        clk_out=>s_clk
+    );
 
-
+    PC_0 : PC port map (
+        Clk=>s_clk,
+        Res=>Reset,
+        AddrIn=>InstPos,
+        AddrOut=>IAddr
+    );
 end Behavioral;
