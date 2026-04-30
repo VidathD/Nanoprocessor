@@ -119,18 +119,31 @@ architecture Behavioral of Nanoprocessor is
                clk_out : out SL);
     end component;
     
-    component PC
-        Port ( Clk : in STD_LOGIC;
-               Res : in STD_LOGIC;
-               AddrIn : in STD_LOGIC_VECTOR (2 downto 0);
-               AddrOut : out STD_LOGIC_VECTOR (2 downto 0));
+    component Program_Counter
+        Port ( Clk : in SL;
+               Res : in SL;
+               D : in M;
+               Q : out M);
+    end component;
+    
+    component RCA_3
+        Port ( A0 : in STD_LOGIC;
+               A1 : in STD_LOGIC;
+               A2 : in STD_LOGIC;
+               B0 : in STD_LOGIC;
+               B1 : in STD_LOGIC;
+               B2 : in STD_LOGIC;
+               C_in : in STD_LOGIC;
+               S0 : out STD_LOGIC;
+               S1 : out STD_LOGIC;
+               S2 : out STD_LOGIC;
+               C_out : out STD_LOGIC); 
     end component;
     
 signal s_clk : SL;
 signal Ins : I;
 signal IAddr : M;
 signal DBus : DB;
-signal RegSel : M;
 signal WData : DT;
 signal ZeroFlag : SL;
 signal AVal,BVal : DT;
@@ -143,13 +156,12 @@ signal JumpAddr : M;
 signal JumpFlag : SL;
 signal InstPos : M;
 signal InstInc : M;
-
-
-
-
+signal InstIncCarry : SL;
 
 begin
     anode<="1110";
+    Zero<=ZeroFlag;
+    Led<=DBus(7);
     
     AddSub : Add_Sub_4_bit port map (
         A_AS=>AVal,
@@ -174,7 +186,7 @@ begin
     );
     
     RegBank_0 : RegBank port map (
-        RegSel=>RegSel,
+        RegSel=>RegEn,
         D=>WData,
         Res=>Reset,
         Clk=>s_clk,
@@ -236,10 +248,24 @@ begin
         clk_out=>s_clk
     );
 
-    PC_0 : PC port map (
+    PC_0 : Program_Counter port map (
         Clk=>s_clk,
         Res=>Reset,
-        AddrIn=>InstPos,
-        AddrOut=>IAddr
+        D=>InstPos,
+        Q=>IAddr
+    );
+    
+    PC_Inc : RCA_3 port map (
+        A0=>IAddr(0),
+        A1=>IAddr(1),
+        A2=>IAddr(2),
+        B0=>'1',
+        B1=>'0',
+        B2=>'0',
+        S0=>InstInc(0),
+        S1=>InstInc(1),
+        S2=>InstInc(2),
+        C_out=>InstIncCarry,
+        C_in=>'0'
     );
 end Behavioral;
