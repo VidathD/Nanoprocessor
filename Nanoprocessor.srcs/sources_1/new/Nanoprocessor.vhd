@@ -144,7 +144,6 @@ signal s_clk : SL;
 signal Ins : I;
 signal IAddr : M;
 signal DBus : DB;
-signal RegSel : M;
 signal WData : DT;
 signal ZeroFlag : SL;
 signal AVal,BVal : DT;
@@ -187,7 +186,7 @@ begin
     );
     
     RegBank_0 : RegBank port map (
-        RegSel=>RegSel,
+        RegSel=>RegEn,
         D=>WData,
         Res=>Reset,
         Clk=>s_clk,
