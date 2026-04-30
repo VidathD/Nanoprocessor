@@ -35,6 +35,12 @@ entity TB_Mux_2_to_3 is
 --  Port ( );
 end TB_Mux_2_to_3;
 
+--index
+-- 240139A --11 1010 1010 0000 1011
+-- 240177L --11 1010 1010 0011 0001
+-- 240143F --11 1010 1010 0000 1111
+-- 240142C --11 1010 1010 0000 1110
+
 architecture Behavioral of TB_Mux_2_to_3 is
     -- Component Declaration
     component Mux_2_to_3
@@ -60,23 +66,24 @@ begin
     );
 
     -- Stimulus process
+    --we use last 3 indexes of 4 members to implement this
     stim_proc: process
     begin
         -- Provide distinct inputs
-        D0 <= "010"; 
-        D1 <= "101"; 
+        D0 <= "011"; 
+        D1 <= "001"; 
 
-        -- Test Select = '0' (Should output D0: 010)
+        -- Test Select = '0' (Should output D0: 011)
         S <= '0';
         wait for 100 ns;
 
-        -- Test Select = '1' (Should output D1: 101)
+        -- Test Select = '1' (Should output D1: 001)
         S <= '1';
         wait for 100 ns;
 
         -- Change data and re-test
         D0 <= "111";
-        D1 <= "000";
+        D1 <= "110";
         S <= '0';
         wait for 100 ns;
         
