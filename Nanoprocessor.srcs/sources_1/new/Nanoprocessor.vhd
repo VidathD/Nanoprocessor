@@ -161,6 +161,8 @@ signal InstIncCarry : SL;
 
 begin
     anode<="1110";
+    Zero<=ZeroFlag;
+    Led<=DBus(7);
     
     AddSub : Add_Sub_4_bit port map (
         A_AS=>AVal,
