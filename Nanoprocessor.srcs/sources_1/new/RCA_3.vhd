@@ -45,6 +45,9 @@ entity RCA_3 is
            C_out : out STD_LOGIC); 
 end RCA_3;
 
+-- Optimization pragmas for carry chain propagation
+(* KEEP_HIERARCHY = "FALSE" *)
+(* CASCADE = "yes" *)
 architecture Behavioral of RCA_3 is
 component FA
  port (

@@ -43,6 +43,9 @@ entity Nanoprocessor is
            
 end Nanoprocessor;
 
+-- Optimization pragmas for LUT/Gate minimization
+(* SHREG_EXTRACT = "NO" *)
+(* KEEP_HIERARCHY = "FALSE" *)
 architecture Behavioral of Nanoprocessor is
     component Add_Sub_4_bit
         Port(

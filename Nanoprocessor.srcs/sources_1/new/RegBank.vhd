@@ -41,12 +41,6 @@ entity RegBank is
 end RegBank;
 
 architecture Behavioral of RegBank is
-    component Decoder_3_to_8
-        Port ( I : in M;
-               EN : in STD_LOGIC;
-               Y : out bus8);
-    end component;
-    
     component DReg
         Port ( D : in DT;
                Res : in STD_LOGIC;
@@ -59,20 +53,18 @@ signal RegSelArr : bus8;
 
 begin
 
-    RegDecoder : Decoder_3_to_8
-        port map(
-            I  => RegSel,
-            EN => '1',
-            Y  => RegSelArr
-        );
+    -- Optimized: Direct combinational logic instead of 3-to-8 decoder
+    RegSelArr(0) <= '0'; -- R0 is always read-only
+    RegSelArr(1) <= '1' when (RegSel = "001") else '0';
+    RegSelArr(2) <= '1' when (RegSel = "010") else '0';
+    RegSelArr(3) <= '1' when (RegSel = "011") else '0';
+    RegSelArr(4) <= '1' when (RegSel = "100") else '0';
+    RegSelArr(5) <= '1' when (RegSel = "101") else '0';
+    RegSelArr(6) <= '1' when (RegSel = "110") else '0';
+    RegSelArr(7) <= '1' when (RegSel = "111") else '0';
         
-    R0 : DReg port map(
-        D   => "0000",
-        Res => Res,
-        En  => '1',
-        Clk => Clk,
-        Q   => RegVals(0)
-    );
+    -- Optimized: R0 is hardwired to 0000 (read-only register)
+    RegVals(0) <= "0000";
     
     R1 : DReg port map(
         D   => D,
