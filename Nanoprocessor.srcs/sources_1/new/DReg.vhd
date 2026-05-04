@@ -41,9 +41,7 @@ entity DReg is
 end DReg;
 
 architecture Behavioral of DReg is
--- Optimization pragmas for area reduction
-(* SHREG_EXTRACT = "NO" *)
-(* KEEP_HIERARCHY = "FALSE" *)
+
 begin
 
     process (Clk) begin
