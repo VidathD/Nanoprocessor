@@ -44,7 +44,7 @@ end Bit_Shifter_4_bit;
 architecture Behavioral of Bit_Shifter_4_bit is
 begin
 
-process
+process(A,Ctrl)
     begin
         
         Overflow <= '0';
