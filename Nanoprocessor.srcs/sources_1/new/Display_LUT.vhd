@@ -33,12 +33,8 @@ use IEEE.NUMERIC_STD.ALL;
 --use UNISIM.VComponents.all;
 
 entity Display_LUT is
-    Port ( 
-           
-           pc_address  : in std_logic_vector (3 downto 0);
+    Port ( pc_address  : in std_logic_vector (3 downto 0);
            alu_result  : in std_logic_vector (3 downto 0); 
-           
-           
            seg_pc_tens   : out std_logic_vector (6 downto 0); 
            seg_pc_units  : out std_logic_vector (6 downto 0); 
            seg_alu_sign  : out std_logic_vector (6 downto 0); 

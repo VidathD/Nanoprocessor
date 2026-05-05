@@ -37,8 +37,10 @@ entity ALU is
            B : in DT;
            OpCode : in STD_LOGIC_VECTOR (3 downto 0);
            Overflow : out SL;
+           Underflow : out SL;
            Zero : out SL;
-           S : out ALUOut);
+           Error : out SL;
+           Result : out DT);
 end ALU;
 
 architecture Behavioral of ALU is
@@ -82,12 +84,31 @@ architecture Behavioral of ALU is
         );
     end component;
     
-    component Multipler_4_bit
+    component Multiplier_4_bit
         Port ( 
                A        : in  STD_LOGIC_VECTOR (3 downto 0);
                B        : in  STD_LOGIC_VECTOR (3 downto 0);
                P        : out STD_LOGIC_VECTOR (3 downto 0);
                Overflow : out STD_LOGIC
+             );
+    end component;
+    
+    component Divider_4_bit
+        Port ( 
+               A     : in  std_logic_vector (3 downto 0); 
+               B     : in  std_logic_vector (3 downto 0); 
+               Q     : out std_logic_vector (3 downto 0); 
+               Error : out std_logic;
+               Underflow : out std_logic                    
+             );
+    end component;
+    
+    component Bit_Shifter_4_bit
+        Port ( 
+               A     : in  std_logic_vector (3 downto 0);
+               Ctrl  : in  std_logic_vector (1 downto 0);
+               Q     : out std_logic_vector (3 downto 0);
+               Overflow : out std_logic
              );
     end component;
     
@@ -98,12 +119,14 @@ signal Bbar : DT;
 signal Bneg : DT;
 signal Bfwd : DT;
 signal BfwdSum : DT;
-signal Overflows : std_logic_vector(1 downto 0);
+signal Overflows : std_logic_vector(2 downto 0);
 signal RCAResult : DT;
 signal LessThan : DT;
 signal Equal : DT;
 signal SumZero : SL;
 signal GreaterThan : DT;
+signal shiftCtrl : std_logic_vector (1 downto 0);
+signal S : ALUOut;
 
 begin
 
@@ -150,6 +173,28 @@ begin
         S=>RCAResult,
         Overflow=>Overflows(0),
         Zero=>SumZero
+    );
+    
+    Mutliplier : Multiplier_4_bit port map (
+        A=>A,
+        B=>B,
+        P=>S(8),
+        Overflow=>Overflows(1)
+    );
+    
+    Divider : Divider_4_bit port map (
+        A=>A,
+        B=>B,
+        Q=>S(9),
+        Error=>Error,
+        Underflow=>Underflow
+    );
+    
+    BitShifter : Bit_Shifter_4_bit port map (
+        A=>A,
+        Ctrl=>ShiftCtrl,
+        Q=>S(7),
+        Overflow=>Overflows(3)
     );
     
     Zero<=SumZero;

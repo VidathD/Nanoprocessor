@@ -37,6 +37,8 @@ entity Nanoprocessor is
            Reset : in SL;
            Zero : out SL;
            Overflow : out SL;
+           Underflow : out SL;
+           Error : out SL;
            Led : out DT;
            S_7Seg : out STD_LOGIC_VECTOR (6 downto 0);
            anode: out STD_LOGIC_VECTOR (3 downto 0));
@@ -44,15 +46,15 @@ entity Nanoprocessor is
 end Nanoprocessor;
 
 architecture Behavioral of Nanoprocessor is
-    component Add_Sub_4_bit
-        Port(
-            A_AS     : in DT;
-            B_AS     : in DT;
-            CTRL     : in SL;
-            S_AS     : out DT;
-            Zero     : out SL;
-            OverFlow : out SL
-        );
+    component ALU
+        Port ( A : in DT;
+               B : in DT;
+               OpCode : in STD_LOGIC_VECTOR (3 downto 0);
+               Overflow : out SL;
+               Underflow : out SL;
+               Zero : out SL;
+               Error : out SL;
+               Result : out DT);
     end component;
     
     component RegBank
@@ -73,7 +75,7 @@ architecture Behavioral of Nanoprocessor is
            IVal : out DT;
            A : out M;
            B : out M;
-           SubCtrl : out SL);
+           ALUOpcode : out STD_LOGIC_VECTOR (3 downto 0));
     end component;
    
     component Program_ROM
@@ -82,9 +84,14 @@ architecture Behavioral of Nanoprocessor is
         );
     end component;
     
-    component LUT_16_7
-        Port ( address : in DT;
-               data : out STD_LOGIC_VECTOR (6 downto 0));
+    component Display_LUT
+        Port ( pc_address  : in std_logic_vector (3 downto 0);
+               alu_result  : in std_logic_vector (3 downto 0); 
+               seg_pc_tens   : out std_logic_vector (6 downto 0); 
+               seg_pc_units  : out std_logic_vector (6 downto 0); 
+               seg_alu_sign  : out std_logic_vector (6 downto 0); 
+               seg_alu_mag   : out std_logic_vector (6 downto 0)  
+             );
     end component;
     
     component Mux_2_to_3
@@ -147,7 +154,7 @@ signal DBus : DB;
 signal WData : DT;
 signal ZeroFlag : SL;
 signal AVal,BVal : DT;
-signal SubCtrl : SL;
+signal ALUOpcode : STD_LOGIC_VECTOR (3 downto 0);
 signal SumVal : DT;
 signal RegA,RegB,RegEn:M;
 signal IVal : DT;
@@ -158,18 +165,17 @@ signal InstPos : M;
 signal InstInc : M;
 signal InstIncCarry : SL;
 
+signal ALU_Mag : STD_LOGIC_VECTOR (6 downto 0);
+signal ALU_Sign : STD_LOGIC_VECTOR (6 downto 0);
+signal PC_Ones : STD_LOGIC_VECTOR (6 downto 0);
+signal PC_Tens : STD_LOGIC_VECTOR (6 downto 0);
+
 begin
     anode<="1110";
     Zero<=ZeroFlag;
     Led<=DBus(7);
     
-    AddSub : Add_Sub_4_bit port map (
-        A_AS=>AVal,
-        B_AS=>BVal,
-        CTRL=>SubCtrl,
-        S_AS=>SumVal,
-        Zero=>ZeroFlag,
-        OverFlow=>Overflow
+    ALU_0 : ALU port map (
     );
     
     IDU_0 : IDU port map (
@@ -182,7 +188,7 @@ begin
         IVal=>IVal,
         A=>RegA,
         B=>RegB,
-        SubCtrl=>SubCtrl   
+        ALUOpcode=>ALUOpcode   
     );
     
     RegBank_0 : RegBank port map (
@@ -193,8 +199,8 @@ begin
         RegVals=>DBus 
     );
     
-    S7_LUT : LUT_16_7 port map(
-        address => DBus(7),
+    S7_LUT : Display_LUT port map(
+        pc_address => DBus(7),
         data => S_7Seg
     );
     
