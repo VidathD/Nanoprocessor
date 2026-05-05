@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -32,12 +33,35 @@ use IEEE.STD_LOGIC_1164.ALL;
 --use UNISIM.VComponents.all;
 
 entity Divider_4_bit is
---  Port ( );
+    Port ( 
+           A     : in  std_logic_vector (3 downto 0); 
+           B     : in  std_logic_vector (3 downto 0); 
+           Q     : out std_logic_vector (3 downto 0); 
+           Error : out std_logic                      
+         );
 end Divider_4_bit;
 
 architecture Behavioral of Divider_4_bit is
-
 begin
 
+    process(A, B)
+    begin
+        -- Divide by Zero Check
+        if (B = "0000") then
+            Error <= '1';    
+            Q <= "0000";     
+            
+        -- Check (-8 divided by -1)
+        elsif (A = "1000" and B = "1111") then
+            Error <= '1';    
+            Q <= "0000";     
+            
+        
+        else
+            Error <= '0';    -- Keep Error LED OFF
+            Q <= std_logic_vector(signed(A) / signed(B));
+        end if;
+        
+    end process;
 
 end Behavioral;
