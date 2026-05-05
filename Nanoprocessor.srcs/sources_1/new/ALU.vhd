@@ -82,12 +82,28 @@ architecture Behavioral of ALU is
         );
     end component;
     
+    component Multipler_4_bit
+        Port ( 
+               A        : in  STD_LOGIC_VECTOR (3 downto 0);
+               B        : in  STD_LOGIC_VECTOR (3 downto 0);
+               P        : out STD_LOGIC_VECTOR (3 downto 0);
+               Overflow : out STD_LOGIC
+             );
+    end component;
+    
+    
     
 
 signal Bbar : DT;
 signal Bneg : DT;
 signal Bfwd : DT;
 signal BfwdSum : DT;
+signal Overflows : std_logic_vector(1 downto 0);
+signal RCAResult : DT;
+signal LessThan : DT;
+signal Equal : DT;
+signal SumZero : SL;
+signal GreaterThan : DT;
 
 begin
 
@@ -131,10 +147,25 @@ begin
         A=>A,
         B=>BfwdSum,
         C_in=>'0',
-        S=>S(2),
-        Overflow=>Overflow,
-        Zero=>Zero
+        S=>RCAResult,
+        Overflow=>Overflows(0),
+        Zero=>SumZero
     );
+    
+    Zero<=SumZero;
+    
+    S(2)<=RCAResult;
+    
+    LessThan(0)<=RCAResult(3);
+    LessThan(3 downto 1)<="000";
+    
+    Equal(0)<=not SumZero;
+    Equal(3 downto 1)<="000";
+    
+    GreaterThan(0)<=not Equal(0) and not LessThan(0);
+    GreaterThan(3 downto 1)<="000";
+    
+    
     
 
     

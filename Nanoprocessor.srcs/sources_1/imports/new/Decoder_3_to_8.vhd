@@ -39,9 +39,9 @@ end Decoder_3_to_8;
 
 architecture Behavioral of Decoder_3_to_8 is
     component Decoder_2_to_4
-        port( I: in STD_LOGIC_VECTOR;
+        port( I: in STD_LOGIC_VECTOR (1 downto 0);
               EN: in STD_LOGIC;
-              Y: out STD_LOGIC_VECTOR );
+              Y: out STD_LOGIC_VECTOR (3 downto 0) );
     end component;
 signal I0, I1 : STD_LOGIC_VECTOR (1 downto 0);
 signal Y0, Y1 : STD_LOGIC_VECTOR (3 downto 0);

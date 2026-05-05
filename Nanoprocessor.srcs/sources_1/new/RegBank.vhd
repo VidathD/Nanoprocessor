@@ -41,10 +41,10 @@ entity RegBank is
 end RegBank;
 
 architecture Behavioral of RegBank is
-    component Decoder_3_to_8
+    component Decoder_4_to_16
         Port ( I : in M;
                EN : in STD_LOGIC;
-               Y : out bus8);
+               Y : out bus16);
     end component;
     
     component DReg
@@ -55,11 +55,11 @@ architecture Behavioral of RegBank is
                Q : out DT);
     end component;
         
-signal RegSelArr : bus8;
+signal RegSelArr : bus16;
 
 begin
 
-    RegDecoder : Decoder_3_to_8
+    RegDecoder : Decoder_4_to_16
         port map(
             I  => RegSel,
             EN => '1',
@@ -128,6 +128,70 @@ begin
         En  => RegSelArr(7),
         Clk => Clk,
         Q   => RegVals(7)
+    );
+    
+    R8 : DReg port map(
+        D   => D,
+        Res => Res,
+        En  => RegSelArr(8),
+        Clk => Clk,
+        Q   => RegVals(8)
+    );
+    
+    R9 : DReg port map(
+        D   => D,
+        Res => Res,
+        En  => RegSelArr(9),
+        Clk => Clk,
+        Q   => RegVals(9)
+    );
+    
+    R10 : DReg port map(
+        D   => D,
+        Res => Res,
+        En  => RegSelArr(10),
+        Clk => Clk,
+        Q   => RegVals(10)
+    );
+        
+    R11 : DReg port map(
+        D   => D,
+        Res => Res,
+        En  => RegSelArr(11),
+        Clk => Clk,
+        Q   => RegVals(11)
+    );
+    
+    R12 : DReg port map(
+        D   => D,
+        Res => Res,
+        En  => RegSelArr(12),
+        Clk => Clk,
+        Q   => RegVals(12)
+    );
+    
+    R13 : DReg port map(
+        D   => D,
+        Res => Res,
+        En  => RegSelArr(13),
+        Clk => Clk,
+        Q   => RegVals(13)
+    );
+    
+    R14 : DReg port map(
+        D   => D,
+        Res => Res,
+        En  => RegSelArr(14),
+        Clk => Clk,
+        Q   => RegVals(14)
+    );
+    
+    R15 : DReg port map(
+        D   => D,
+        Res => Res,
+        En  => RegSelArr(15),
+        Clk => Clk,
+        Q   => RegVals(15)
     );
     
 end Behavioral;
