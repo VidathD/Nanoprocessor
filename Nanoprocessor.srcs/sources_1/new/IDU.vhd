@@ -64,9 +64,11 @@ begin
     SubCtrl <= Inst(10) and not Inst(11);
     
     -- Optimized: Merged enable generation
-    RegEn(0) <= (not Is_Jump) and Inst(7);
-    RegEn(1) <= (not Is_Jump) and Inst(8);
-    RegEn(2) <= (not Is_Jump) and Inst(9);
+    Write_En <= not Is_Jump; -- One "Master Switch"
+    
+    RegEn(0) <= Write_En and Inst(7);
+    RegEn(1) <= Write_En and Inst(8);
+    RegEn(2) <= Write_En and Inst(9);
 
 end Behavioral;
 
