@@ -34,10 +34,10 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity Multiplier_4_bit is
     Port ( 
-           A        : in  STD_LOGIC_VECTOR (3 downto 0);
-           B        : in  STD_LOGIC_VECTOR (3 downto 0);
-           P        : out STD_LOGIC_VECTOR (3 downto 0);
-           Overflow : out STD_LOGIC
+           A        : in  std_logic_vector (3 downto 0);
+           B        : in  std_logic_vector (3 downto 0);
+           P        : out std_logic_vector (3 downto 0);
+           Overflow : out std_logic
          );
 end Multiplier_4_bit;
 

@@ -37,7 +37,8 @@ entity Divider_4_bit is
            A     : in  std_logic_vector (3 downto 0); 
            B     : in  std_logic_vector (3 downto 0); 
            Q     : out std_logic_vector (3 downto 0); 
-           Error : out std_logic                      
+           Error : out std_logic;
+           Underflow: out std_logic                      
          );
 end Divider_4_bit;
 
@@ -46,6 +47,8 @@ begin
 
     process(A, B)
     begin
+        Error <= '0';
+        Underflow <= '0';
         -- Divide by Zero Check
         if (B = "0000") then
             Error <= '1';    
@@ -60,6 +63,12 @@ begin
         else
             Error <= '0';    -- Keep Error LED OFF
             Q <= std_logic_vector(signed(A) / signed(B));
+            
+            if (signed(A) /= 0 and abs(signed(A)) < abs(signed(B))) then
+                    Underflow <= '1';
+                else
+                    Underflow <= '0';
+            end if;
         end if;
         
     end process;
