@@ -41,7 +41,7 @@ end Program_ROM;
 
 architecture Behavioral of Program_ROM is
 
-type rom_type is array (0 to 7) of I;
+type rom_type is array (0 to 15) of I;
 
 signal instruction_ROM : rom_type := (
 --     "101110000001", -- ROM 0: MOVI R7, 1  (Start in R7 = 1)
@@ -52,6 +52,22 @@ signal instruction_ROM : rom_type := (
 --     "100100000011", -- ROM 5: MOVI R2, 3  (Store 3 in R2)
 --     "001110100000", -- ROM 6: ADD R7, R2  (R7 = 3 + 3 = 6)
 --     "110000000111"  -- ROM 7: JZR R0, 7   (Halt program ) 
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000"
  );
  
 begin
