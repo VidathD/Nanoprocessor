@@ -200,7 +200,6 @@ begin
     );
     
     S7_LUT : Display_LUT port map(
-<<<<<<< Updated upstream
             pc_address   => IAddr,      
             alu_result   => DBus(7),    
             seg_pc_tens  => PC_Tens,
@@ -208,15 +207,6 @@ begin
             seg_alu_sign => ALU_Sign,
             seg_alu_mag  => ALU_Mag
         );
-=======
-        pc_address => IAddr,
-        alu_result => DBus(7),
-        seg_pc_tens=>PC_Tens,
-        seg_pc_units=>PC_Ones,
-        seg_alu_sign=>ALU_Sign,
-        seg_alu_mag=>ALU_Mag
-    );
->>>>>>> Stashed changes
     
     Mux_A : Mux_8_to_4 port map (
         D0=>Dbus(0),
