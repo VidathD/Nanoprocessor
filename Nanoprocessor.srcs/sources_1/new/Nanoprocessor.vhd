@@ -75,7 +75,8 @@ architecture Behavioral of Nanoprocessor is
            IVal : out DT;
            A : out M;
            B : out M;
-           ALUOpcode : out STD_LOGIC_VECTOR (3 downto 0));
+           ALUOpcode : out STD_LOGIC_VECTOR (3 downto 0);
+           BitShiftCtrl : out std_logic_vector (1 downto 0));
     end component;
    
     component Program_ROM
@@ -133,18 +134,14 @@ architecture Behavioral of Nanoprocessor is
                Q : out M);
     end component;
     
-    component RCA_3
-        Port ( A0 : in STD_LOGIC;
-               A1 : in STD_LOGIC;
-               A2 : in STD_LOGIC;
-               B0 : in STD_LOGIC;
-               B1 : in STD_LOGIC;
-               B2 : in STD_LOGIC;
-               C_in : in STD_LOGIC;
-               S0 : out STD_LOGIC;
-               S1 : out STD_LOGIC;
-               S2 : out STD_LOGIC;
-               C_out : out STD_LOGIC); 
+    component RCA_4
+        Port ( 
+            A     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
+            B     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
+            C_in  : in STD_LOGIC;
+            S     : out STD_LOGIC_VECTOR (3 DOWNTO 0);
+            C_out : out STD_LOGIC
+        );
     end component;
     
 signal s_clk : SL;
@@ -178,6 +175,7 @@ begin
     Led<=DBus(7);
     
     ALU_0 : ALU port map (
+
     );
     
     IDU_0 : IDU port map (
@@ -202,6 +200,7 @@ begin
     );
     
     S7_LUT : Display_LUT port map(
+<<<<<<< Updated upstream
             pc_address   => IAddr,      
             alu_result   => DBus(7),    
             seg_pc_tens  => PC_Tens,
@@ -209,6 +208,15 @@ begin
             seg_alu_sign => ALU_Sign,
             seg_alu_mag  => ALU_Mag
         );
+=======
+        pc_address => IAddr,
+        alu_result => DBus(7),
+        seg_pc_tens=>PC_Tens,
+        seg_pc_units=>PC_Ones,
+        seg_alu_sign=>ALU_Sign,
+        seg_alu_mag=>ALU_Mag
+    );
+>>>>>>> Stashed changes
     
     Mux_A : Mux_8_to_4 port map (
         D0=>Dbus(0),
@@ -236,7 +244,7 @@ begin
         Y=>BVal
     );
     
-    PC_Mux : Mux_2_to_3 port map (
+    PC_Mux : Mux_2_to_4 port map (
         D0=>InstInc,
         D1=>JumpAddr,
         S=>JumpFlag,
@@ -267,16 +275,10 @@ begin
         Q=>IAddr
     );
     
-    PC_Inc : RCA_3 port map (
-        A0=>IAddr(0),
-        A1=>IAddr(1),
-        A2=>IAddr(2),
-        B0=>'1',
-        B1=>'0',
-        B2=>'0',
-        S0=>InstInc(0),
-        S1=>InstInc(1),
-        S2=>InstInc(2),
+    PC_Inc : RCA_4 port map (
+        A=>IAddr,
+        B=>"0001",
+        S=>InstInc,
         C_out=>InstIncCarry,
         C_in=>'0'
     );
