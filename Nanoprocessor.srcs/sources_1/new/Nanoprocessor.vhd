@@ -25,7 +25,7 @@ use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
---use IEEE.NUMERIC_STD.ALL;
+use IEEE.NUMERIC_STD.ALL;
 
 -- Uncomment the following library declaration if instantiating
 -- any Xilinx leaf cells in this code.
@@ -85,13 +85,13 @@ architecture Behavioral of Nanoprocessor is
     end component;
     
     component Display_LUT
-        Port ( pc_address  : in std_logic_vector (3 downto 0);
-               alu_result  : in std_logic_vector (3 downto 0); 
-               seg_pc_tens   : out std_logic_vector (6 downto 0); 
-               seg_pc_units  : out std_logic_vector (6 downto 0); 
-               seg_alu_sign  : out std_logic_vector (6 downto 0); 
-               seg_alu_mag   : out std_logic_vector (6 downto 0)  
-             );
+                Port ( pc_address  : in std_logic_vector (3 downto 0);
+                   alu_result  : in std_logic_vector (3 downto 0); 
+                   seg_pc_tens   : out std_logic_vector (6 downto 0); 
+                   seg_pc_units  : out std_logic_vector (6 downto 0); 
+                   seg_alu_sign  : out std_logic_vector (6 downto 0); 
+                   seg_alu_mag   : out std_logic_vector (6 downto 0)  
+                 );
     end component;
     
     component Mux_2_to_3
@@ -170,8 +170,10 @@ signal ALU_Sign : STD_LOGIC_VECTOR (6 downto 0);
 signal PC_Ones : STD_LOGIC_VECTOR (6 downto 0);
 signal PC_Tens : STD_LOGIC_VECTOR (6 downto 0);
 
+signal refresh_counter : unsigned(19 downto 0) := (others => '0');
+signal LED_activating_counter : std_logic_vector(1 downto 0);
+
 begin
-    anode<="1110";
     Zero<=ZeroFlag;
     Led<=DBus(7);
     
@@ -200,9 +202,13 @@ begin
     );
     
     S7_LUT : Display_LUT port map(
-        pc_address => DBus(7),
-        data => S_7Seg
-    );
+            pc_address   => IAddr,      
+            alu_result   => DBus(7),    
+            seg_pc_tens  => PC_Tens,
+            seg_pc_units => PC_Ones,
+            seg_alu_sign => ALU_Sign,
+            seg_alu_mag  => ALU_Mag
+        );
     
     Mux_A : Mux_8_to_4 port map (
         D0=>Dbus(0),
@@ -274,4 +280,40 @@ begin
         C_out=>InstIncCarry,
         C_in=>'0'
     );
+    -----display
+    process(Clk)
+        begin
+            if rising_edge(Clk) then
+                refresh_counter <= refresh_counter + 1;
+            end if;
+        end process;
+    
+      
+        LED_activating_counter <= std_logic_vector(refresh_counter(19 downto 18));
+    
+        
+        process(LED_activating_counter, PC_Tens, PC_Ones, ALU_Sign, ALU_Mag)
+        begin
+            case LED_activating_counter is
+                when "00" =>
+                    anode <= "0111";       
+                    S_7Seg <= PC_Tens;
+                    
+                when "01" =>
+                    anode <= "1011";         
+                    S_7Seg <= PC_Ones;
+                    
+                when "10" =>
+                    anode <= "1101";        
+                    S_7Seg <= ALU_Sign;
+                    
+                when "11" =>
+                    anode <= "1110";         
+                    S_7Seg <= ALU_Mag;
+                    
+                when others =>
+                    anode <= "1111";         
+                    S_7Seg <= "1111111";
+            end case;
+        end process;
 end Behavioral;
