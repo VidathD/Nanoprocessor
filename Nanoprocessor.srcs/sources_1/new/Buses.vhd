@@ -18,6 +18,8 @@ package Buses is
     subtype DB is buses_8x4;
     subtype SL is std_logic;
     subtype ALUOut is buses_10x4;
+    subtype ROM is std_logic_vector(3 downto 0);
+    subtype Seg7 is std_logic_vector(6 downto 0);
     
     
 end package Buses;

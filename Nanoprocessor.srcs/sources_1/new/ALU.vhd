@@ -36,6 +36,7 @@ entity ALU is
     Port ( A : in DT;
            B : in DT;
            OpCode : in STD_LOGIC_VECTOR (3 downto 0);
+           ShiftDir : in SL;
            Overflow : out SL;
            Underflow : out SL;
            Zero : out SL;
@@ -95,20 +96,20 @@ architecture Behavioral of ALU is
     
     component Divider_4_bit
         Port ( 
-               A     : in  std_logic_vector (3 downto 0); 
-               B     : in  std_logic_vector (3 downto 0); 
-               Q     : out std_logic_vector (3 downto 0); 
-               Error : out std_logic;
-               Underflow : out std_logic                    
+               A     : in  DT; 
+               B     : in  DT; 
+               Q     : out DT; 
+               Error : out SL;
+               Underflow : out SL                    
              );
     end component;
     
     component Bit_Shifter_4_bit
         Port ( 
-               A     : in  std_logic_vector (3 downto 0);
-               Ctrl  : in  std_logic_vector (1 downto 0);
-               Q     : out std_logic_vector (3 downto 0);
-               Overflow : out std_logic
+               A     : in  DT;
+               Ctrl  : in  SL;
+               Q     : out DT;
+               Overflow : out SL
              );
     end component;
     
@@ -125,7 +126,6 @@ signal LessThan : DT;
 signal Equal : DT;
 signal SumZero : SL;
 signal GreaterThan : DT;
-signal shiftCtrl : std_logic_vector (1 downto 0);
 signal S : ALUOut;
 
 begin
@@ -192,9 +192,9 @@ begin
     
     BitShifter : Bit_Shifter_4_bit port map (
         A=>A,
-        Ctrl=>ShiftCtrl,
+        Ctrl=>ShiftDir,
         Q=>S(7),
-        Overflow=>Overflows(3)
+        Overflow=>Overflows(2)
     );
     
     Zero<=SumZero;

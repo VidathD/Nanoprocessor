@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -33,11 +34,11 @@ use IEEE.STD_LOGIC_1164.ALL;
 
 entity RCA_4 is
     Port ( 
-        A     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
-        B     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
-        C_in  : in STD_LOGIC;
-        S     : out STD_LOGIC_VECTOR (3 DOWNTO 0);
-        C_out : out STD_LOGIC
+        A     : in ROM;
+        B     : in ROM;
+        C_in  : in SL;
+        S     : out ROM;
+        C_out : out SL
     );
 end RCA_4;
 
@@ -45,16 +46,16 @@ architecture Behavioral of RCA_4 is
 
    component FA
      port (
-         A     : in std_logic;
-         B     : in std_logic;
-         C_in  : in std_logic;
-         S     : out std_logic;
-         C_out : out std_logic
+         A     : in SL;
+         B     : in SL;
+         C_in  : in SL;
+         S     : out SL;
+         C_out : out SL
      );
    end component; 
         
    -- Internal carry signals
-   SIGNAL FA0_C, FA1_C, FA2_C : std_logic; 
+   SIGNAL FA0_C, FA1_C, FA2_C : SL; 
 
 begin
     -- Extracting specific bits from the vector for each Full Adder

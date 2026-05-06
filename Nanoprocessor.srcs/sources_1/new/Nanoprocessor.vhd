@@ -40,7 +40,7 @@ entity Nanoprocessor is
            Underflow : out SL;
            Error : out SL;
            Led : out DT;
-           S_7Seg : out STD_LOGIC_VECTOR (6 downto 0);
+           S_7Seg : out Seg7;
            anode: out STD_LOGIC_VECTOR (3 downto 0));
            
 end Nanoprocessor;
@@ -50,6 +50,7 @@ architecture Behavioral of Nanoprocessor is
         Port ( A : in DT;
                B : in DT;
                OpCode : in STD_LOGIC_VECTOR (3 downto 0);
+               ShiftDir : in SL;
                Overflow : out SL;
                Underflow : out SL;
                Zero : out SL;
@@ -69,37 +70,30 @@ architecture Behavioral of Nanoprocessor is
         Port ( Inst : in I;
            JumpCheck : in SL;
            JumpFlag : out SL;
-           JumpAddr : out M;
+           JumpAddr : out ROM;
            RegEn : out M;
            LoadSel : out SL;
            IVal : out DT;
            A : out M;
            B : out M;
            ALUOpcode : out STD_LOGIC_VECTOR (3 downto 0);
-           BitShiftCtrl : out std_logic_vector (1 downto 0));
+           ShiftDir : out SL);
     end component;
    
     component Program_ROM
-        Port ( address : in M;
+        Port ( address : in ROM;
                data : out I
         );
     end component;
     
     component Display_LUT
-                Port ( pc_address  : in std_logic_vector (3 downto 0);
-                   alu_result  : in std_logic_vector (3 downto 0); 
-                   seg_pc_tens   : out std_logic_vector (6 downto 0); 
-                   seg_pc_units  : out std_logic_vector (6 downto 0); 
-                   seg_alu_sign  : out std_logic_vector (6 downto 0); 
-                   seg_alu_mag   : out std_logic_vector (6 downto 0)  
+                Port ( pc_address  : in ROM;
+                   alu_result  : in DT; 
+                   seg_pc_tens   : out Seg7; 
+                   seg_pc_units  : out Seg7; 
+                   seg_alu_sign  : out Seg7; 
+                   seg_alu_mag   : out Seg7  
                  );
-    end component;
-    
-    component Mux_2_to_3
-        Port ( D0 : in M;
-           D1 : in M;
-           S : in SL;
-           Y : out M);
     end component;
     
     component Mux_2_to_4
@@ -130,42 +124,43 @@ architecture Behavioral of Nanoprocessor is
     component Program_Counter
         Port ( Clk : in SL;
                Res : in SL;
-               D : in M;
-               Q : out M);
+               D : in ROM;
+               Q : out ROM);
     end component;
     
     component RCA_4
         Port ( 
-            A     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
-            B     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
-            C_in  : in STD_LOGIC;
-            S     : out STD_LOGIC_VECTOR (3 DOWNTO 0);
-            C_out : out STD_LOGIC
+            A     : in DT;
+            B     : in DT;
+            C_in  : in SL;
+            S     : out DT;
+            C_out : out SL
         );
     end component;
     
 signal s_clk : SL;
 signal Ins : I;
-signal IAddr : M;
+signal IAddr : ROM;
 signal DBus : DB;
 signal WData : DT;
 signal ZeroFlag : SL;
 signal AVal,BVal : DT;
 signal ALUOpcode : STD_LOGIC_VECTOR (3 downto 0);
-signal SumVal : DT;
+signal ALUResult : DT;
 signal RegA,RegB,RegEn:M;
 signal IVal : DT;
 signal LoadSel : SL;
-signal JumpAddr : M;
+signal JumpAddr : ROM;
 signal JumpFlag : SL;
-signal InstPos : M;
-signal InstInc : M;
+signal InstPos : ROM;
+signal InstInc : ROM;
 signal InstIncCarry : SL;
+signal ShiftDir : SL;
 
-signal ALU_Mag : STD_LOGIC_VECTOR (6 downto 0);
-signal ALU_Sign : STD_LOGIC_VECTOR (6 downto 0);
-signal PC_Ones : STD_LOGIC_VECTOR (6 downto 0);
-signal PC_Tens : STD_LOGIC_VECTOR (6 downto 0);
+signal ALU_Mag : Seg7;
+signal ALU_Sign : Seg7;
+signal PC_Ones : Seg7;
+signal PC_Tens : Seg7;
 
 signal refresh_counter : unsigned(19 downto 0) := (others => '0');
 signal LED_activating_counter : std_logic_vector(1 downto 0);
@@ -175,7 +170,15 @@ begin
     Led<=DBus(7);
     
     ALU_0 : ALU port map (
-
+        A=>AVal,
+        B=>BVal,
+        OpCode=>ALUOpcode,
+        ShiftDir=>ShiftDIr,
+        Overflow=>Overflow,
+        Underflow=>Underflow,
+        Zero=>ZeroFlag,
+        Error=>Error,
+        Result=>ALUResult
     );
     
     IDU_0 : IDU port map (
@@ -188,7 +191,8 @@ begin
         IVal=>IVal,
         A=>RegA,
         B=>RegB,
-        ALUOpcode=>ALUOpcode   
+        ALUOpcode=>ALUOpcode,
+        ShiftDir=>ShiftDir 
     );
     
     RegBank_0 : RegBank port map (
@@ -242,7 +246,7 @@ begin
     );
     
     Reg_Write_Mux : Mux_2_to_4 port map (
-        D0=>SumVal,
+        D0=>ALUResult,
         D1=>IVal,
         S=>LoadSel,
         Y=>WData
@@ -272,6 +276,9 @@ begin
         C_out=>InstIncCarry,
         C_in=>'0'
     );
+    
+    Zero<=ZeroFlag;
+    
     -----display
     process(Clk)
         begin

@@ -36,13 +36,14 @@ entity IDU is
     Port ( Inst : in I;
            JumpCheck : in SL;
            JumpFlag : out SL;
-           JumpAddr : out M;
+           JumpAddr : out ROM;
            RegEn : out M;
            LoadSel : out SL;
            IVal : out DT;
            A : out M;
            B : out M;
-           SubCtrl : out SL);
+           ALUOpcode : out std_logic_vector (3 downto 0);
+           ShiftDir : out SL);
 end IDU;
 
 architecture Behavioral of IDU is
@@ -54,12 +55,13 @@ begin
     B<=Inst(6 downto 4);
     IVal<=Inst(3 downto 0);
     LoadSel<=Inst(11);
+    ShiftDir<=Inst(0);
     
-    JumpAddr<=Inst(2 downto 0);
-    Is_Jump <= Inst(11) and Inst(10);
+    ALUOpcode<=OpCode;
+    
+    JumpAddr<=Inst(3 downto 0);
+    Is_Jump <= Inst (13) and Inst (12) and Inst(11) and Inst(10);
     JumpFlag<= Is_Jump and JumpCheck;
-    
-    SubCtrl<=Inst(10) and not Inst(11);
     
     RegEn(0) <= (not Is_Jump) and Inst(7);
     RegEn(1) <= (not Is_Jump) and Inst(8);

@@ -22,6 +22,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
+use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -33,17 +34,17 @@ use IEEE.NUMERIC_STD.ALL;
 --use UNISIM.VComponents.all;
 
 entity Display_LUT is
-    Port ( pc_address  : in std_logic_vector (3 downto 0);
-           alu_result  : in std_logic_vector (3 downto 0); 
-           seg_pc_tens   : out std_logic_vector (6 downto 0); 
-           seg_pc_units  : out std_logic_vector (6 downto 0); 
-           seg_alu_sign  : out std_logic_vector (6 downto 0); 
-           seg_alu_mag   : out std_logic_vector (6 downto 0)  
+    Port ( pc_address  : in ROM;
+           alu_result  : in DT; 
+           seg_pc_tens   : out Seg7; 
+           seg_pc_units  : out Seg7; 
+           seg_alu_sign  : out Seg7; 
+           seg_alu_mag   : out Seg7  
          );
 end Display_LUT;
 
 architecture Behavioral of Display_LUT is
-    type rom_type is array (0 to 15) of std_logic_vector(6 downto 0);
+    type rom_type is array (0 to 15) of Seg7;
 
     --display 1 (0 or 1)
     signal pc_tens_ROM : rom_type := (
