@@ -38,22 +38,21 @@ entity RCA_4_base is
         B     : in DT;
         C_in  : in SL;
         S     : out DT;
-        Overflow : out SL;
-        Zero : out SL
+        Overflow : out SL
     );
 end RCA_4_base;
 
 architecture Behavioral of RCA_4_base is
 
-   component FA
-     port (
-         A     : in SL;
-         B     : in SL;
-         C_in  : in SL;
-         S     : out SL;
-         C_out : out SL
-     );
-   end component; 
+    component FA
+        port (
+             A     : in SL;
+             B     : in SL;
+             C_in  : in SL;
+             S     : out SL;
+             C_out : out SL
+         );
+    end component; 
         
    -- Internal carry signals
    signal C : std_logic_vector(3 downto 0);
@@ -97,8 +96,7 @@ begin
          C_Out => C(3)
      );
      
-     Overflow<=C(2) xor C(3);
-     S<=S_temp;
-     Zero<=not(S_temp(0) or S_temp(1) or S_temp(2) or S_temp(3));
+    Overflow<=C(2) xor C(3);
+    S<=S_temp;
 
 end Behavioral;

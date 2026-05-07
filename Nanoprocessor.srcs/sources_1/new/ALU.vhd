@@ -42,7 +42,7 @@ entity ALU is
            Overflow : out SL;
            Underflow : out SL;
            Zero : out SL;
-           Error : out SL;
+           ZeroDivError : out SL;
            Result : out DT);
 end ALU;
 
@@ -78,12 +78,11 @@ architecture Behavioral of ALU is
     
     component RCA_4_base
         Port ( 
-            A     : in DT;
-            B     : in DT;
+            A : in DT;
+            B : in DT;
             C_in  : in SL;
-            S     : out DT;
-            Overflow : out SL;
-            Zero : out SL
+            S : out DT;
+            Overflow : out SL
         );
     end component;
     
@@ -101,7 +100,7 @@ architecture Behavioral of ALU is
             A     : in  DT; 
             B     : in  DT; 
             Q     : out DT; 
-            Error : out SL;
+            ZeroDivError : out SL;
             Underflow : out SL;
             Overflow : out SL                 
         );
@@ -137,7 +136,7 @@ architecture Behavioral of ALU is
                Y : out DT);
     end component;
 
--- Opcode mapping (3-bit standard ALU, then extended with bit 3):
+-- Opcode mapping (3-bit standard ALU, then extended):
 -- 0000 (0):  AND (A AND B)
 -- 0001 (1):  OR (A OR B)
 -- 0010 (2):  ADD (A + B)
@@ -168,7 +167,8 @@ signal ShiftResult : DT;
 signal MulResult : DT;
 signal DivResult : DT;
 signal FinalResult : DT;
-signal AddOvf, AddZero : SL;
+signal AddOvf : SL;
+signal SubOvf : SL;
 signal MulOvf : SL;
 signal DivErr : SL:='0';
 signal DivUndf : SL:='0';
@@ -176,80 +176,75 @@ signal DivOvf : SL;
 signal ShiftOvf : SL;
 signal SubZero : SL;
 signal SubNeg : SL;
-signal SubPos : SL;
+signal CmpNeg : SL;
+signal CmpPos : SL;
 signal IsAdd : SL;
+signal IsSub : SL;
 signal IsMul : SL;
 signal IsShift : SL;
 signal IsDiv : SL;
 
 begin
 
-    -- Compute NOT of B
     NOT_4bit_0 : NOT_4bit port map (
         A => B,
         Abar => Bbar
     );
     
-    -- Compute NEG of B (two's complement)
     Bar_to_Neg_0 : Bar_to_Neg port map (
         Abar => Bbar,
         Aneg => Bneg
     );
     
-    -- OpCode 0: AND (A AND B)
     AND_4bit_0 : AND_4bit port map (
         A => A,
         B => B,
         S => ANDResult
     );
     
-    -- OpCode 1: OR (A OR B)
     OR_4bit_0 : OR_4bit port map (
         A => A,
         B => B,
         S => ORResult
     );
     
-    -- OpCode 2: ADD (A + B)
     RCA_ADD : RCA_4_base port map (
         A => A,
         B => B,
         C_in => '0',
         S => ADDResult,
-        Overflow => AddOvf,
-        Zero => AddZero
+        Overflow => AddOvf
     );
     
-    -- OpCode 7: SUB (A - B) = A + (-B)
     RCA_SUB : RCA_4_base port map (
         A => A,
         B => Bneg,
         C_in => '0',
         S => SubResult,
-        Overflow => open,
-        Zero => open
+        Overflow => SubOvf
     );
     
-    -- OpCode 4: A AND Bbar (A AND NOT B)
     AandBbar <= A and Bbar;
     
-    -- OpCode 5: A OR Bbar (A OR NOT B)
     AorBbar <= A or Bbar;
 
     SubZero <= not (SubResult(0) or SubResult(1) or SubResult(2) or SubResult(3));
     SubNeg <= SubResult(3);
-    SubPos <= not SubResult(3) and not SubZero;
     
-    -- OpCode 8: CMP (Compare A vs B, result based on CmpType in bits 2-0)
+    -- Adjust comparison flags when overflow occurs
+    -- If overflow: SubNeg is inverted (overflow flips the sign)
+    CmpNeg <= SubNeg xor SubOvf;
+    CmpPos <= not CmpNeg and not SubZero;
+    
     -- CmpType values: 000=LT, 001=EQ, 010=GT, 011=LE, 100=GE
     CmpResult(3 downto 1) <= "000";
-    CmpResult(0) <= ((not CmpType(2)) and (not CmpType(1)) and (not CmpType(0)) and SubNeg) or
-                    ((not CmpType(2)) and (not CmpType(1)) and CmpType(0) and SubZero) or
-                    ((not CmpType(2)) and CmpType(1) and (not CmpType(0)) and SubPos) or
-                    ((not CmpType(2)) and CmpType(1) and CmpType(0) and (SubNeg or SubZero)) or
-                    (CmpType(2) and (not CmpType(1)) and (not CmpType(0)) and (SubPos or SubZero));
+    CmpResult(0) <= ((not CmpType(2)) and (not CmpType(1)) and (not CmpType(0)) and CmpNeg) or -- LT
+                    ((not CmpType(2)) and (not CmpType(1)) and CmpType(0) and SubZero) or -- EQ
+                    ((not CmpType(2)) and CmpType(1) and (not CmpType(0)) and CmpPos) or -- GT
+                    ((not CmpType(2)) and CmpType(1) and CmpType(0) and (CmpNeg or SubZero)) or -- LE
+                    (CmpType(2) and (not CmpType(1)) and (not CmpType(0)) and (CmpPos or SubZero)); -- GE
     
-    -- OpCode 9: SHIFT (Bit shift, direction in ShiftDir)
+    -- ShiftDir: 0=left, 1=right
     BitShifter : Bit_Shifter_4_bit port map (
         A => A,
         Ctrl => ShiftDir,
@@ -257,7 +252,6 @@ begin
         Overflow => ShiftOvf
     );
     
-    -- OpCode 10: MUL (A * B)
     Multiplier : Multiplier_4_bit port map (
         A => A,
         B => B,
@@ -265,17 +259,17 @@ begin
         Overflow => MulOvf
     );
     
-    -- OpCode 11: DIV (A / B)
     Divider : Divider_4_bit port map (
         A => A,
         B => B,
         Q => DivResult,
-        Error => DivErr,
+        ZeroDivError => DivErr,
         Underflow => DivUndf,
         Overflow => DivOvf
     );
 
     IsAdd <= not OpCode(3) and not OpCode(2) and OpCode(1) and not OpCode(0);
+    IsSub <= not OpCode(3) and OpCode(2) and OpCode(1) and not OpCode(0);
     IsMul <= OpCode(3) and not OpCode(2) and OpCode(1) and not OpCode(0);
     IsShift <= not OpCode(3) and OpCode(2) and not OpCode(1) and OpCode(0);
     IsDiv <= not OpCode(3) and OpCode(2) and OpCode(1) and OpCode(0);
@@ -304,19 +298,16 @@ begin
     
     Result <= FinalResult;
     
-    -- Zero flag: Result is all zeros
     Zero <= not(finalResult(0) or finalResult(1) or finalResult(2) or finalResult(3));
     
-    -- Overflow flag: From ADD operation
     Overflow <= (IsAdd and AddOvf) or
+                (IsSub and SubOvf) or
                 (IsMul and MulOvf) or
                 (IsShift and ShiftOvf) or
                 (IsDiv and DivOvf);
     
-    -- Underflow flag: From DIV operation
     Underflow <= DivUndf;
     
-    -- Error flag: From DIV operation (division by zero)
-    Error <= DivErr;
+    ZeroDivError <= DivErr;
 
 end Behavioral;

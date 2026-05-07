@@ -67,13 +67,10 @@ begin
     B <= Inst(6 downto 4);
     IVal <= Inst(3 downto 0);
     
-    -- Extract comparison type from bits 2-0 (used for OpCode 8: CMP)
     CmpType <= Inst(2 downto 0);
     
-    -- Shift direction from bit 0 (used for OpCode 9: SHIFT)
     ShiftDir <= Inst(0);
     
-    -- Instruction type detection
     Is_MOVI <= not Inst(13) and Inst(12) and Inst(11) and not Inst(10);  -- OpCode 12: MOVI
     Is_MOV  <= not Inst(13) and Inst(12) and Inst(11) and Inst(10);      -- OpCode 13: MOV
     Is_JMP  <= Inst(13) and Inst(12) and not Inst(11) and not Inst(10);  -- OpCode 14: JMP
@@ -85,17 +82,11 @@ begin
     JumpAddr <= Inst(3 downto 0);
     JumpFlag <= Is_Jump;
     
-    -- Register enable: only for non-jump and non-MOV/MOVI instructions that write results
-    -- MOVI writes IVal to register A
-    -- MOV writes B (from ALU) to register A
-    -- JMP and JZR don't write
-    LoadSel <= Is_MOVI;  -- Select IVal for MOVI only
+    LoadSel <= Is_MOVI;
     
-    -- RegEn: Enable write to registers A, B, C based on instruction type
-    -- For most operations, write to destination register A
-    RegEn(0) <= WriteEnable and Inst(7);  -- Write to R0 if bit 7 set and not jump
-    RegEn(1) <= WriteEnable and Inst(8);  -- Write to R1 if bit 8 set and not jump
-    RegEn(2) <= WriteEnable and Inst(9);  -- Write to R2 if bit 9 set and not jump
+    RegEn(0) <= WriteEnable and Inst(7); 
+    RegEn(1) <= WriteEnable and Inst(8);
+    RegEn(2) <= WriteEnable and Inst(9);
 
 end Behavioral;
 

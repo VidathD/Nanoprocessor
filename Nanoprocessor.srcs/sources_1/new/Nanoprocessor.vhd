@@ -128,13 +128,14 @@ architecture Behavioral of Nanoprocessor is
                Q : out ROM);
     end component;
     
-    component RCA_4
+    component RCA_4_base
         Port ( 
             A     : in DT;
             B     : in DT;
             C_in  : in SL;
             S     : out DT;
-            C_out : out SL
+            C_out : out SL;
+            Overflow : out SL
         );
     end component;
     
@@ -154,7 +155,6 @@ signal JumpAddr : ROM;
 signal JumpFlag : SL;
 signal InstPos : ROM;
 signal InstInc : ROM;
-signal InstIncCarry : SL;
 signal ShiftDir : SL;
 signal CmpType : STD_LOGIC_VECTOR (2 downto 0);
 
@@ -269,11 +269,11 @@ begin
         Q=>IAddr
     );
     
-    PC_Inc : RCA_4 port map (
+    PC_Inc : RCA_4_base port map (
         A=>IAddr,
         B=>"0001",
         S=>InstInc,
-        C_out=>InstIncCarry,
+        C_out=>open,
         C_in=>'0'
     );
     
