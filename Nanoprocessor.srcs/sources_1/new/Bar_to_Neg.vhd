@@ -39,7 +39,7 @@ end Bar_to_Neg;
 
 architecture Behavioral of Bar_to_Neg is
 
-signal c : std_logic_vector(3 downto 0);
+signal c : std_logic_vector(2 downto 0);
 
 begin
 

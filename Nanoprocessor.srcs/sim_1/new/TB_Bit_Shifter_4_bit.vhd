@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -38,16 +39,16 @@ end TB_Bit_Shifter_4_bit;
 architecture Behavioral of TB_Bit_Shifter_4_bit is
 
 component Bit_Shifter_4_bit
-        Port ( 
-       A     : in  std_logic_vector (3 downto 0);
-       Ctrl  : in  std_logic_vector (1 downto 0);
-       Q     : out std_logic_vector (3 downto 0);
-       Overflow : out std_logic
-     );
+    Port ( 
+        A : in  DT;
+        Ctrl : in  SL;
+        Q : out DT;
+        Overflow : out std_logic
+    );
 end component;
-    signal A_tb:std_logic_vector (3 downto 0):= "0000";
-    signal Ctrl_tb:std_logic_vector (1 downto 0):= "00";
-    signal Q_tb:std_logic_vector (3 downto 0);
+    signal A_tb:DT := "0000";
+    signal Ctrl_tb:SL := '0';
+    signal Q_tb:DT;
     signal Overflow_tb: std_logic;
 begin
     
@@ -67,19 +68,19 @@ process
         -- 240143F --11 1010 1010 0000 1111
         -- 240142C --11 1010 1010 0000 1110
         
-       A_tb <= "1011"; Ctrl_tb <= "00";
+    A_tb <= "1011"; Ctrl_tb <= '0';
         wait for 100 ns;
 
-        A_tb <= "1111"; Ctrl_tb <= "11";
+     A_tb <= "1111"; Ctrl_tb <= '1';
         wait for 100 ns;
 
-        A_tb <= "0000"; Ctrl_tb <= "10";
+     A_tb <= "0000"; Ctrl_tb <= '0';
         wait for 100 ns;
 
-        A_tb <= "0000"; Ctrl_tb <= "01";
+     A_tb <= "0000"; Ctrl_tb <= '1';
         wait for 100 ns;
         
-        A_tb <= "1011"; Ctrl_tb <= "01";
+     A_tb <= "1011"; Ctrl_tb <= '1';
         wait for 100 ns;
      
         wait ;

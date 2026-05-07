@@ -22,6 +22,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
+use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -34,11 +35,11 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity Multiplier_4_bit is
     Port ( 
-           A        : in  std_logic_vector (3 downto 0);
-           B        : in  std_logic_vector (3 downto 0);
-           P        : out std_logic_vector (3 downto 0);
-           Overflow : out std_logic
-         );
+        A : in  DT;
+        B : in  DT;
+        P : out DT;
+        Overflow : out std_logic
+    );
 end Multiplier_4_bit;
 
 architecture Behavioral of Multiplier_4_bit is

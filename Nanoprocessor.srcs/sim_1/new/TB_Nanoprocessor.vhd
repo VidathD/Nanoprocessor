@@ -70,10 +70,12 @@ begin
     end process;
     
     process begin
-        Clk<='0';
-        wait for 5 ns;
-        Clk<='1';
-        wait for 5 ns;
+        loop
+            Clk <= '0';
+            wait for 5 ns;
+            Clk <= '1';
+            wait for 5 ns;
+        end loop;
     end process;
     
 

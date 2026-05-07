@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -38,17 +39,17 @@ end TB_Divider_4_bit;
 architecture Behavioral of TB_Divider_4_bit is
     component Divider_4_bit
         Port ( 
-           A     : in  std_logic_vector (3 downto 0); 
-           B     : in  std_logic_vector (3 downto 0); 
-           Q     : out std_logic_vector (3 downto 0); 
+            A : in  DT; 
+            B : in  DT; 
+            Q : out DT; 
            Error : out std_logic;
            Underflow: out std_logic                        
-         );
+        );
     end component;
     
-    signal A_tb : std_logic_vector(3 downto 0) := "0000";
-    signal B_tb : std_logic_vector(3 downto 0) := "0000";
-    signal Q_tb : std_logic_vector(3 downto 0);
+    signal A_tb : DT := "0000";
+    signal B_tb : DT := "0000";
+    signal Q_tb : DT;
     signal Error_tb : std_logic;
     signal Underflow_tb: std_logic;
     

@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -37,18 +38,18 @@ end TB_Multiplier_4_bit;
 
 architecture Behavioral of TB_Multiplier_4_bit is
     component Multiplier_4_bit
-            Port ( 
-           A        : in  std_logic_vector (3 downto 0);
-           B        : in  std_logic_vector (3 downto 0);
-           P        : out std_logic_vector (3 downto 0);
-           Overflow : out std_logic
-         );
+        Port ( 
+            A : in  DT;
+            B : in  DT;
+            P : out DT;
+            Overflow : out std_logic
+        );
     end component;
     
         
-    signal A_tb : std_logic_vector(3 downto 0) := "0000";
-    signal B_tb : std_logic_vector(3 downto 0) := "0000";
-    signal P_tb : std_logic_vector(3 downto 0);
+    signal A_tb : DT := "0000";
+    signal B_tb : DT := "0000";
+    signal P_tb : DT;
     signal Overflow_tb : std_logic;
     
 begin

@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -37,22 +38,22 @@ end TB_Mux_8_to_4;
 
 architecture Behavioral of TB_Mux_8_to_4 is
     component Mux_8_to_4
-        Port ( D0 : in STD_LOGIC_VECTOR (3 downto 0);
-               D1 : in STD_LOGIC_VECTOR (3 downto 0);
-               D2 : in STD_LOGIC_VECTOR (3 downto 0);
-               D3 : in STD_LOGIC_VECTOR (3 downto 0);
-               D4 : in STD_LOGIC_VECTOR (3 downto 0);
-               D5 : in STD_LOGIC_VECTOR (3 downto 0);
-               D6 : in STD_LOGIC_VECTOR (3 downto 0);
-               D7 : in STD_LOGIC_VECTOR (3 downto 0);
+        Port ( D0 : in DT;
+               D1 : in DT;
+               D2 : in DT;
+               D3 : in DT;
+               D4 : in DT;
+               D5 : in DT;
+               D6 : in DT;
+               D7 : in DT;
                S  : in STD_LOGIC_VECTOR (2 downto 0);
-               Y  : out STD_LOGIC_VECTOR (3 downto 0));
+               Y  : out DT);
     end component;
 
     -- Data signals
-    signal D0, D1, D2, D3, D4, D5, D6, D7 : STD_LOGIC_VECTOR(3 downto 0) := (others => '0');
+    signal D0, D1, D2, D3, D4, D5, D6, D7 : DT := (others => '0');
     signal S : STD_LOGIC_VECTOR(2 downto 0) := "000";
-    signal Y : STD_LOGIC_VECTOR(3 downto 0);
+    signal Y : DT;
 
 begin
     -- Instantiate UUT

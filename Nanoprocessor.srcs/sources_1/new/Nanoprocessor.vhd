@@ -25,8 +25,6 @@ use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
-use IEEE.NUMERIC_STD.ALL;
-
 -- Uncomment the following library declaration if instantiating
 -- any Xilinx leaf cells in this code.
 --library UNISIM;
@@ -51,7 +49,7 @@ architecture Behavioral of Nanoprocessor is
                B : in DT;
                OpCode : in STD_LOGIC_VECTOR (3 downto 0);
                ShiftDir : in SL;
-               CompCtrl : in std_logic_vector (1 downto 0);
+               CmpType : in STD_LOGIC_VECTOR (2 downto 0);
                Overflow : out SL;
                Underflow : out SL;
                Zero : out SL;
@@ -79,7 +77,7 @@ architecture Behavioral of Nanoprocessor is
            B : out M;
            ALUOpcode : out STD_LOGIC_VECTOR (3 downto 0);
            ShiftDir : out SL;
-           CompCtrl : out std_logic_vector (1 downto 0));
+           CmpType : out STD_LOGIC_VECTOR (2 downto 0));
     end component;
    
     component Program_ROM
@@ -158,15 +156,12 @@ signal InstPos : ROM;
 signal InstInc : ROM;
 signal InstIncCarry : SL;
 signal ShiftDir : SL;
-signal CompCtrl : std_logic_vector (1 downto 0);
+signal CmpType : STD_LOGIC_VECTOR (2 downto 0);
 
 signal ALU_Mag : Seg7;
 signal ALU_Sign : Seg7;
 signal PC_Ones : Seg7;
 signal PC_Tens : Seg7;
-
-signal refresh_counter : unsigned(19 downto 0) := (others => '0');
-signal LED_activating_counter : std_logic_vector(1 downto 0);
 
 begin
     Zero<=ZeroFlag;
@@ -177,7 +172,7 @@ begin
         B=>BVal,
         OpCode=>ALUOpcode,
         ShiftDir=>ShiftDIr,
-        CompCtrl=>CompCtrl,
+        CmpType=>CmpType,
         Overflow=>Overflow,
         Underflow=>Underflow,
         Zero=>ZeroFlag,
@@ -197,7 +192,7 @@ begin
         B=>RegB,
         ALUOpcode=>ALUOpcode,
         ShiftDir=>ShiftDir,
-        CompCtrl=>CompCtrl
+        CmpType=>CmpType
     );
     
     RegBank_0 : RegBank port map (
@@ -282,42 +277,23 @@ begin
         C_in=>'0'
     );
     
-    Zero<=ZeroFlag;
-    
-    -----display
-    process(Clk)
-        begin
-            if rising_edge(Clk) then
-                refresh_counter <= refresh_counter + 1;
-            end if;
-        end process;
-    
-      
-        LED_activating_counter <= std_logic_vector(refresh_counter(19 downto 18));
-    
-        
-        process(LED_activating_counter, PC_Tens, PC_Ones, ALU_Sign, ALU_Mag)
-        begin
-            case LED_activating_counter is
-                when "00" =>
-                    anode <= "0111";       
-                    S_7Seg <= PC_Tens;
-                    
-                when "01" =>
-                    anode <= "1011";         
-                    S_7Seg <= PC_Ones;
-                    
-                when "10" =>
-                    anode <= "1101";        
-                    S_7Seg <= ALU_Sign;
-                    
-                when "11" =>
-                    anode <= "1110";         
-                    S_7Seg <= ALU_Mag;
-                    
-                when others =>
-                    anode <= "1111";         
-                    S_7Seg <= "1111111";
-            end case;
-        end process;
+    process begin
+        loop
+            anode <= "0111";
+            S_7Seg <= PC_Tens;
+            wait for 4 ns;
+
+            anode <= "1011";
+            S_7Seg <= PC_Ones;
+            wait for 4 ns;
+
+            anode <= "1101";
+            S_7Seg <= ALU_Sign;
+            wait for 4 ns;
+
+            anode <= "1110";
+            S_7Seg <= ALU_Mag;
+            wait for 4 ns;
+        end loop;
+    end process;
 end Behavioral;

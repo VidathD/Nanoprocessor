@@ -45,51 +45,9 @@ end Bit_Shifter_4_bit;
 architecture Behavioral of Bit_Shifter_4_bit is
 begin
 
---process(A,Ctrl)
---    begin
-        
---        Overflow <= '0';
-
---        --  No Shift 
---        if (Ctrl = "00") then
---            Q <= A;
-            
---        -- Shift Left (Multiply by 2)
---        elsif (Ctrl = "01") then
---            Q <= std_logic_vector(shift_left(unsigned(A), 1));
-            
-
---            if ((A(3) xor A(2)) = '1') then
---                Overflow <= '1';
---            else
---                Overflow <= '0';
---            end if;
-            
---        -- Shift Right (Divide positive numbers)
---        elsif (Ctrl = "10") then
---            Q <= std_logic_vector(shift_right(unsigned(A), 1));
-            
---        -- Shift Right (Divide negative numbers)
---        elsif (Ctrl = "11") then
---            Q <= std_logic_vector(shift_right(signed(A), 1));
-            
-
-            
---        end if;
---    end process;
-    process (Ctrl) begin
-        if (Ctrl='1') then
-            Overflow<=A(3) xor A(2);
-            Q(0)<='0';
-            Q(1)<=A(0);
-            Q(2)<=A(1);
-            Q(3)<=A(2);
-        else
-            Overflow<='0';
-            Q(0)<=A(1);
-            Q(1)<=A(2);
-            Q(2)<=A(3);
-            Q(3)<=A(3);
-        end if;
-    end process;
+    Overflow <= Ctrl and (A(3) xor A(2));
+    Q(0) <= A(1) and not Ctrl;
+    Q(1) <= (A(0) and Ctrl) or (A(2) and not Ctrl);
+    Q(2) <= (A(1) and Ctrl) or (A(3) and not Ctrl);
+    Q(3) <= (A(2) and Ctrl) or (A(3) and not Ctrl);
 end Behavioral;
