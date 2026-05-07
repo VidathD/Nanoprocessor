@@ -34,9 +34,9 @@ use WORK.BUSES.ALL;
 
 entity DReg is
     Port ( D : in DT;
-           Res : in STD_LOGIC;
-           Clk : in STD_LOGIC;
-           En : in STD_LOGIC;
+           Res : in SL;
+           Clk : in SL;
+           En : in SL;
            Q : out DT);
 end DReg;
 
@@ -48,8 +48,10 @@ begin
         if (rising_edge(Clk)) then -- Check for rising edge of clock pulse
             if Res = '1' then      -- Clear output if reset is high
                 Q <= "0000";
-            elsif En = '1' then    -- Optimized: removed nested if
-                Q <= D;
+            else
+                if En = '1' then
+                    Q <= D;
+                end if;
             end if;
         end if;
     end process;

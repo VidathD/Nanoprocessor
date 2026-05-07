@@ -3,6 +3,7 @@
 /Nanoprocessor.sim
 /Nanoprocessor.ip_user_files
 /Nanoprocessor.hw
+/.Xil
 *.jou
 *.log
 *.str

@@ -38,7 +38,7 @@ entity Nanoprocessor is
            Zero : out SL;
            Overflow : out SL;
            Led : out DT;
-           S_7Seg : out STD_LOGIC_VECTOR (6 downto 0);
+           S_7Seg : out Seg7;
            anode: out STD_LOGIC_VECTOR (3 downto 0));
            
 end Nanoprocessor;
@@ -84,7 +84,7 @@ architecture Behavioral of Nanoprocessor is
     
     component LUT_16_7
         Port ( address : in DT;
-               data : out STD_LOGIC_VECTOR (6 downto 0));
+               data : out Seg7);
     end component;
     
     component Mux_2_to_3
@@ -127,17 +127,12 @@ architecture Behavioral of Nanoprocessor is
     end component;
     
     component RCA_3
-        Port ( A0 : in STD_LOGIC;
-               A1 : in STD_LOGIC;
-               A2 : in STD_LOGIC;
-               B0 : in STD_LOGIC;
-               B1 : in STD_LOGIC;
-               B2 : in STD_LOGIC;
-               C_in : in STD_LOGIC;
-               S0 : out STD_LOGIC;
-               S1 : out STD_LOGIC;
-               S2 : out STD_LOGIC;
-               C_out : out STD_LOGIC); 
+        Port ( A0 : in SL;
+               A1 : in SL;
+               A2 : in SL;
+               S0 : out SL;
+               S1 : out SL;
+               S2 : out SL); 
     end component;
     
 signal s_clk : SL;
@@ -259,13 +254,8 @@ begin
         A0=>IAddr(0),
         A1=>IAddr(1),
         A2=>IAddr(2),
-        B0=>'1',
-        B1=>'0',
-        B2=>'0',
         S0=>InstInc(0),
         S1=>InstInc(1),
-        S2=>InstInc(2),
-        C_out=>InstIncCarry,
-        C_in=>'0'
+        S2=>InstInc(2)
     );
 end Behavioral;

@@ -36,7 +36,7 @@ entity IDU is
     Port ( Inst : in I;
            JumpCheck : in SL;
            JumpFlag : out SL;
-           JumpAddr : out M;
+           JumpAddr : out ROM;
            RegEn : out M;
            LoadSel : out SL;
            IVal : out DT;
@@ -45,31 +45,24 @@ entity IDU is
            SubCtrl : out SL);
 end IDU;
 
--- Optimized: Removed unused signals OpCode and Reg
 architecture Behavioral of IDU is
-    -- We must declare both internal wires here
-    signal Is_Jump  : std_logic;
-    signal Write_En : std_logic; 
+    signal Is_Jump : SL;
 
 begin
-    -- 1. Direct Wiring (Slicing the instruction)
-    A        <= Inst(9 downto 7);
-    B        <= Inst(6 downto 4);
-    IVal     <= Inst(3 downto 0);
-    LoadSel  <= Inst(11);
-    JumpAddr <= Inst(2 downto 0);
+    A<=Inst(9 downto 7);
+    B<=Inst(6 downto 4);
+    IVal<=Inst(3 downto 0);
+    LoadSel<=Inst(11);
     
-    -- 2. Optimized Logic (The Master Switches)
-    Is_Jump  <= Inst(11) and Inst(10);
-    JumpFlag <= Is_Jump and JumpCheck;
-    SubCtrl  <= Inst(10) and (not Inst(11));
+    JumpAddr<=Inst(2 downto 0);
+    Is_Jump <= Inst(11) and Inst(10);
+    JumpFlag<= Is_Jump and JumpCheck;
     
-    -- 3. The "Safety Lock" Optimization
-    Write_En <= not Is_Jump; 
+    SubCtrl<=Inst(10) and not Inst(11);
     
-    RegEn(0) <= Write_En and Inst(7);
-    RegEn(1) <= Write_En and Inst(8);
-    RegEn(2) <= Write_En and Inst(9);
+    RegEn(0) <= (not Is_Jump) and Inst(7);
+    RegEn(1) <= (not Is_Jump) and Inst(8);
+    RegEn(2) <= (not Is_Jump) and Inst(9);
 
 end Behavioral;
 
