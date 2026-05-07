@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
 use work.buses.all;
 
 -- Uncomment the following library declaration if using
@@ -161,6 +162,9 @@ signal ALU_Sign : Seg7;
 signal PC_Ones : Seg7;
 signal PC_Tens : Seg7;
 
+signal refresh_counter : unsigned(19 downto 0) := (others => '0');
+signal LED_activating_counter : std_logic_vector(1 downto 0);
+
 begin
     Zero<=ZeroFlag;
     Led<=DBus(7);
@@ -275,21 +279,40 @@ begin
         Overflow=>open
     );
     
-    process begin
-            anode <= "0111";
-            S_7Seg <= PC_Tens;
-            wait for 4 ns;
-
-            anode <= "1011";
-            S_7Seg <= PC_Ones;
-            wait for 4 ns;
-
-            anode <= "1101";
-            S_7Seg <= ALU_Sign;
-            wait for 4 ns;
-
-            anode <= "1110";
-            S_7Seg <= ALU_Mag;
-            wait for 4 ns;
+-----display
+    process(Clk)
+    begin
+        if rising_edge(Clk) then
+            refresh_counter <= refresh_counter + 1;
+        end if;
+    end process;
+    
+        
+    LED_activating_counter <= std_logic_vector(refresh_counter(19 downto 18));
+    
+        
+    process(LED_activating_counter, PC_Tens, PC_Ones, ALU_Sign, ALU_Mag)
+    begin
+        case LED_activating_counter is
+            when "00" =>
+                anode <= "0111";       
+                S_7Seg <= PC_Tens;
+                
+            when "01" =>
+                anode <= "1011";         
+                S_7Seg <= PC_Ones;
+                
+            when "10" =>
+                anode <= "1101";        
+                S_7Seg <= ALU_Sign;
+                
+            when "11" =>
+                anode <= "1110";         
+                S_7Seg <= ALU_Mag;
+                
+            when others =>
+                anode <= "1111";         
+                S_7Seg <= "1111111";
+        end case;
     end process;
 end Behavioral;

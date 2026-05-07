@@ -44,39 +44,41 @@ architecture Behavioral of Program_ROM is
 type rom_type is array (0 to 15) of I;
 
 signal instruction_ROM : rom_type := (
-    -- Full smoke-test program:
-    -- 0  MOVI R1, 1
-    -- 1  MOVI R2, 2
-    -- 2  AND  R3, R1, R2
-    -- 3  OR   R4, R1, R2
-    -- 4  ADD  R5, R1, R2
-    -- 5  Bbar R6, R1
-    -- 6  A AND Bbar, R7 = R5 and not R2
-    -- 7  A OR Bbar,  R6 = R5 or not R2
-    -- 8  SUB  R7, R5, R2
-    -- 9  NEG  R6, -R2
-    -- 10 CMP  R3, R1, R2, LT
-    -- 11 SHIFT R5, R4, left
-    -- 12 MUL  R5, R2, R2
-    -- 13 DIV  R5, R4, R2
-    -- 14 MOV  R6, R5
-    -- 15 JMP  15 (halt loop)
-    "11001110000001",
-    "11000010000010",
-    "10101110010000",
+    -- Two-register test program.
+    -- Result is always written back to the first register (A), here R7.
+    -- Values are interpreted as signed 4-bit two's-complement values.
+    -- 0  MOVI R7, 5
+    "11001110000101",
+    -- 1  MOVI R1, 3
     "11000010000011",
-    "10101110010000",
-    "11000010000100",
-    "10101110010000",
-    "01011100100000",
-    "11100000001001",
-    "01111100100000",
-    "10000110100000",
-    "10011011000001",
-    "10101010100000",
-    "10111010100000",
-    "11011101010000",
-    "11100000001111"
+    -- 2  MOVI R2, 2
+    "11000100000010",
+    -- 3  AND  R7, R1 -> 5 AND 3 = 1
+    "00001110010000",
+    -- 4  OR   R7, R2 -> 1 OR 2 = 3
+    "00011110100000",
+    -- 5  ADD  R7, R1 -> 3 + 3 = 6
+    "00101110010000",
+    -- 6  SUB  R7, R2 -> 6 - 2 = 4
+    "01101110100000",
+    -- 7  A AND NOT B, R7 AND NOT R1 -> 4 AND 12 = 4
+    "01001110010000",
+    -- 8  A OR NOT B, R7 OR NOT R2 -> 4 OR 13 = -3
+    "01011110100000",
+    -- 9  MUL  R7, R2 -> -3 * 2 = -6
+    "10101110100000",
+    -- 10 DIV  R7, R2 -> -6 / 2 = -3
+    "10111110100000",
+    -- 11 CMP  R7, R1, LT -> -3 < 3 = 1
+    "10001110010000",
+    -- 12 SHIFT R7 left -> 1 << 1 = 2
+    "10011110000001",
+    -- 13 MOV  R7, R1 -> 3
+    "11011110010000",
+    -- 14 MOVI R7, 0
+    "11001110000000",
+    -- 15 JZR 15 (loop once R7 is zero)
+    "11110000001111"
  );
  
 begin

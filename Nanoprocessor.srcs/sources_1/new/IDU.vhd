@@ -71,10 +71,10 @@ begin
     
     ShiftDir <= Inst(0);
     
-    Is_MOVI <= not Inst(13) and Inst(12) and Inst(11) and not Inst(10);  -- OpCode 12: MOVI
-    Is_MOV  <= not Inst(13) and Inst(12) and Inst(11) and Inst(10);      -- OpCode 13: MOV
-    Is_JMP  <= Inst(13) and Inst(12) and not Inst(11) and not Inst(10);  -- OpCode 14: JMP
-    Is_JZR  <= Inst(13) and Inst(12) and not Inst(11) and Inst(10);      -- OpCode 15: JZR
+    Is_MOVI <= Inst(13) and Inst(12) and not Inst(11) and not Inst(10);  -- OpCode 12: MOVI
+    Is_MOV  <= Inst(13) and Inst(12) and not Inst(11) and Inst(10);      -- OpCode 13: MOV
+    Is_JMP  <= Inst(13) and Inst(12) and Inst(11) and not Inst(10);  -- OpCode 14: JMP
+    Is_JZR  <= Inst(13) and Inst(12) and Inst(11) and Inst(10);      -- OpCode 15: JZR
     
     Is_Jump <= Is_JMP or (Is_JZR and JumpCheck);
     WriteEnable <= not Is_Jump;
