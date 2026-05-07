@@ -15,10 +15,18 @@ set_property PACKAGE_PIN U19 [get_ports {Led[2]}]
 set_property PACKAGE_PIN V19 [get_ports {Led[3]}]
 	set_property IOSTANDARD LVCMOS33 [get_ports {Led[3]}]
 
+## Underflow 
+set_property PACKAGE_PIN P3 [get_ports Underflow]
+	set_property IOSTANDARD LVCMOS33 [get_ports Underflow]
+## Error flag 
+set_property PACKAGE_PIN N3 [get_ports Error]
+	set_property IOSTANDARD LVCMOS33 [get_ports Error]
+## Zero flag
 set_property PACKAGE_PIN P1 [get_ports Zero]
-        set_property IOSTANDARD LVCMOS33 [get_ports Zero]
-    set_property PACKAGE_PIN L1 [get_ports Overflow]
-        set_property IOSTANDARD LVCMOS33 [get_ports Overflow]
+	set_property IOSTANDARD LVCMOS33 [get_ports Zero]
+## Overflow flag
+set_property PACKAGE_PIN L1 [get_ports Overflow]
+	set_property IOSTANDARD LVCMOS33 [get_ports Overflow]
 
 
 ##7 segment display
