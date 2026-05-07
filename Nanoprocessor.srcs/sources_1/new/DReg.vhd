@@ -48,10 +48,8 @@ begin
         if (rising_edge(Clk)) then -- Check for rising edge of clock pulse
             if Res = '1' then      -- Clear output if reset is high
                 Q <= "0000";
-            else
-                if En = '1' then
-                    Q <= D;
-                end if;
+            elsif En = '1' then    -- Optimized: removed nested if
+                Q <= D;
             end if;
         end if;
     end process;

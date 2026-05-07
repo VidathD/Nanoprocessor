@@ -41,6 +41,7 @@ entity RCA_3 is
            S2 : out SL); 
 end RCA_3;
 
+-- Optimization pragmas for carry chain propagation
 architecture Behavioral of RCA_3 is
 component FA
 port (
