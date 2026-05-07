@@ -134,7 +134,6 @@ architecture Behavioral of Nanoprocessor is
             B     : in DT;
             C_in  : in SL;
             S     : out DT;
-            C_out : out SL;
             Overflow : out SL
         );
     end component;
@@ -157,7 +156,6 @@ signal InstPos : ROM;
 signal InstInc : ROM;
 signal ShiftDir : SL;
 signal CmpType : STD_LOGIC_VECTOR (2 downto 0);
-
 signal ALU_Mag : Seg7;
 signal ALU_Sign : Seg7;
 signal PC_Ones : Seg7;
