@@ -10,7 +10,6 @@ package Buses is
     subtype M is std_logic_vector(2 downto 0);
     subtype ROM is std_logic_vector(2 downto 0);
     subtype Seg7 is std_logic_vector(6 downto 0);
-    subtype R is std_logic_vector(3 downto 0);
     subtype bus8 is std_logic_vector(7 downto 0);
     subtype DB is buses_8x4;
     subtype SL is std_logic;

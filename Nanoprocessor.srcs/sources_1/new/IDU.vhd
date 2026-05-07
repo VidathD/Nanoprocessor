@@ -46,7 +46,7 @@ entity IDU is
 end IDU;
 
 architecture Behavioral of IDU is
-    signal Is_Jump : std_logic;
+    signal Is_Jump : SL;
 
 begin
     A<=Inst(9 downto 7);
