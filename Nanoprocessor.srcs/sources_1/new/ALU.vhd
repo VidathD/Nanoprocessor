@@ -36,6 +36,7 @@ entity ALU is
     Port ( A : in DT;
            B : in DT;
            OpCode : in STD_LOGIC_VECTOR (3 downto 0);
+           CompCtrl : std_logic_vector (1 downto 0);
            ShiftDir : in SL;
            Overflow : out SL;
            Underflow : out SL;

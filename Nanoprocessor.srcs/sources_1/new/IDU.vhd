@@ -43,7 +43,8 @@ entity IDU is
            A : out M;
            B : out M;
            ALUOpcode : out std_logic_vector (3 downto 0);
-           ShiftDir : out SL);
+           ShiftDir : out SL;
+           CompCtrl : out std_logic_vector (1 downto 0));
 end IDU;
 
 architecture Behavioral of IDU is
@@ -56,6 +57,7 @@ begin
     IVal<=Inst(3 downto 0);
     LoadSel<=Inst(11);
     ShiftDir<=Inst(0);
+    CompCtrl<=Inst(1 downto 0);
     
     ALUOpcode<=OpCode;
     

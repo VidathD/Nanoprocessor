@@ -51,6 +51,7 @@ architecture Behavioral of Nanoprocessor is
                B : in DT;
                OpCode : in STD_LOGIC_VECTOR (3 downto 0);
                ShiftDir : in SL;
+               CompCtrl : in std_logic_vector (1 downto 0);
                Overflow : out SL;
                Underflow : out SL;
                Zero : out SL;
@@ -77,7 +78,8 @@ architecture Behavioral of Nanoprocessor is
            A : out M;
            B : out M;
            ALUOpcode : out STD_LOGIC_VECTOR (3 downto 0);
-           ShiftDir : out SL);
+           ShiftDir : out SL;
+           CompCtrl : out std_logic_vector (1 downto 0));
     end component;
    
     component Program_ROM
@@ -156,6 +158,7 @@ signal InstPos : ROM;
 signal InstInc : ROM;
 signal InstIncCarry : SL;
 signal ShiftDir : SL;
+signal CompCtrl : std_logic_vector (1 downto 0);
 
 signal ALU_Mag : Seg7;
 signal ALU_Sign : Seg7;
@@ -174,6 +177,7 @@ begin
         B=>BVal,
         OpCode=>ALUOpcode,
         ShiftDir=>ShiftDIr,
+        CompCtrl=>CompCtrl,
         Overflow=>Overflow,
         Underflow=>Underflow,
         Zero=>ZeroFlag,
@@ -192,7 +196,8 @@ begin
         A=>RegA,
         B=>RegB,
         ALUOpcode=>ALUOpcode,
-        ShiftDir=>ShiftDir 
+        ShiftDir=>ShiftDir,
+        CompCtrl=>CompCtrl
     );
     
     RegBank_0 : RegBank port map (
