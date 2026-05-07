@@ -35,13 +35,13 @@ use work.buses.all;
 
 entity Divider_4_bit is
     Port ( 
-                     A     : in  DT; 
-                     B     : in  DT; 
-                     Q     : out DT; 
-           Error : out std_logic;
-           Underflow: out std_logic;
-           Overflow : out std_logic                     
-         );
+        A : in  DT; 
+        B : in  DT; 
+        Q : out DT; 
+        ZeroDivError : out std_logic;
+        Underflow: out std_logic;
+        Overflow : out std_logic                     
+    );
 end Divider_4_bit;
 
 architecture Behavioral of Divider_4_bit is
@@ -52,7 +52,7 @@ begin
     DivByZero <= not (B(0) or B(1) or B(2) or B(3));
     DivSpecialOverflow <= A(3) and (not A(2)) and (not A(1)) and (not A(0)) and B(3) and B(2) and B(1) and B(0);
 
-    Error <= DivByZero;
+    ZeroDivError <= DivByZero;
     Overflow <= DivSpecialOverflow;
 
     process(A, B)
