@@ -21,7 +21,6 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -37,18 +36,25 @@ entity TB_Bit_Shifter_4_bit is
 end TB_Bit_Shifter_4_bit;
 
 architecture Behavioral of TB_Bit_Shifter_4_bit is
+    -- Local aliases to avoid depending on work.Buses
+    subtype DT is std_logic_vector(3 downto 0);
+    subtype I is std_logic_vector(13 downto 0);
+    subtype M is std_logic_vector(2 downto 0);
+    subtype SL is std_logic;
+    subtype ROM is std_logic_vector(3 downto 0);
+    subtype Seg7 is std_logic_vector(6 downto 0);
 
 component Bit_Shifter_4_bit
     Port ( 
-        A : in  DT;
-        Ctrl : in  SL;
-        Q : out DT;
+        A : in  std_logic_vector(3 downto 0);
+        Ctrl : in  std_logic;
+        Q : out std_logic_vector(3 downto 0);
         Overflow : out std_logic
     );
 end component;
-    signal A_tb:DT := "0000";
-    signal Ctrl_tb:SL := '0';
-    signal Q_tb:DT;
+    signal A_tb:std_logic_vector(3 downto 0) := "0000";
+    signal Ctrl_tb : std_logic := '0';
+    signal Q_tb:std_logic_vector(3 downto 0);
     signal Overflow_tb: std_logic;
 begin
     

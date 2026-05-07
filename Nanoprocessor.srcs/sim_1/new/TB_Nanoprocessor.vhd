@@ -2,7 +2,7 @@
 -- Company: 
 -- Engineer: 
 -- 
--- Create Date: 30.04.2026 12:22:22
+-- Create Date: 07.05.2026 15:08:04
 -- Design Name: 
 -- Module Name: TB_Nanoprocessor - Behavioral
 -- Project Name: 
@@ -21,7 +21,6 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -37,19 +36,22 @@ entity TB_Nanoprocessor is
 end TB_Nanoprocessor;
 
 architecture Behavioral of TB_Nanoprocessor is
+
     component Nanoprocessor
-        Port ( Clk : in SL;
-               Reset : in SL;
-               Zero : out SL;
-               Overflow : out SL;
-               Led : out DT;
-               S_7Seg : out STD_LOGIC_VECTOR (6 downto 0);
+        Port ( Clk : in std_logic;
+               Reset : in std_logic;
+               Zero : out std_logic;
+               Overflow : out std_logic;
+               Underflow : out std_logic;
+               ZeroDivError : out std_logic;
+               Led : out std_logic_vector(3 downto 0);
+               S_7Seg : out std_logic_vector(6 downto 0);
                anode: out STD_LOGIC_VECTOR (3 downto 0));
     end component;
 
-signal Clk,Reset,Zero,Overflow : SL;
-signal Led : DT;
-signal S_7Seg : STD_LOGIC_VECTOR (6 downto 0);
+signal Clk,Reset,Zero,Overflow,Underflow,ZeroDivError : std_logic;
+signal Led : std_logic_vector(3 downto 0);
+signal S_7Seg : std_logic_vector(6 downto 0);
 signal anode : STD_LOGIC_VECTOR (3 downto 0);
 
 begin
@@ -58,6 +60,8 @@ begin
         Reset=>Reset,
         Zero=>Zero,
         Overflow=>Overflow,
+        Underflow=>Underflow,
+        ZeroDivError=>ZeroDivError,
         Led=>Led,
         S_7Seg=>S_7Seg,
         anode=>anode

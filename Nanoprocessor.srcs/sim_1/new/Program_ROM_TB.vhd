@@ -21,7 +21,6 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -37,14 +36,21 @@ entity Program_ROM_TB is
 end Program_ROM_TB;
 
 architecture Behavioral of Program_ROM_TB is
+    -- Local aliases to avoid depending on work.Buses
+    subtype DT is std_logic_vector(3 downto 0);
+    subtype I is std_logic_vector(13 downto 0);
+    subtype M is std_logic_vector(2 downto 0);
+    subtype SL is std_logic;
+    subtype ROM is std_logic_vector(3 downto 0);
+    subtype Seg7 is std_logic_vector(6 downto 0);
 
     component Program_ROM
-        Port ( address : in ROM;
-               data    : out I);
+        Port ( address : in std_logic_vector(3 downto 0);
+               data    : out std_logic_vector(13 downto 0));
     end component;
 
-    signal tb_address : ROM := "0000";
-    signal tb_data    : I;
+    signal tb_address : std_logic_vector(3 downto 0) := "0000";
+    signal tb_data    : std_logic_vector(13 downto 0);
     
 begin
 

@@ -50,6 +50,6 @@ begin
     Inputs(0) <= D0;
     Inputs(1) <= D1;
 
-    Y <= Inputs(to_integer(unsigned("0" & S)));
+    Y <= Inputs(to_integer(unsigned'(S & "")));
 end Behavioral;
 

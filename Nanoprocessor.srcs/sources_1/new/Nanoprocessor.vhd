@@ -36,7 +36,7 @@ entity Nanoprocessor is
            Zero : out SL;
            Overflow : out SL;
            Underflow : out SL;
-           Error : out SL;
+           ZeroDivError : out SL;
            Led : out DT;
            S_7Seg : out Seg7;
            anode: out STD_LOGIC_VECTOR (3 downto 0));
@@ -53,7 +53,7 @@ architecture Behavioral of Nanoprocessor is
                Overflow : out SL;
                Underflow : out SL;
                Zero : out SL;
-               Error : out SL;
+               ZeroDivError : out SL;
                Result : out DT);
     end component;
     
@@ -176,7 +176,7 @@ begin
         Overflow=>Overflow,
         Underflow=>Underflow,
         Zero=>ZeroFlag,
-        Error=>Error,
+        ZeroDivError=>ZeroDivError,
         Result=>ALUResult
     );
     
@@ -273,12 +273,11 @@ begin
         A=>IAddr,
         B=>"0001",
         S=>InstInc,
-        C_out=>open,
-        C_in=>'0'
+        C_in=>'0',
+        Overflow=>open
     );
     
     process begin
-        loop
             anode <= "0111";
             S_7Seg <= PC_Tens;
             wait for 4 ns;
@@ -294,6 +293,5 @@ begin
             anode <= "1110";
             S_7Seg <= ALU_Mag;
             wait for 4 ns;
-        end loop;
     end process;
 end Behavioral;

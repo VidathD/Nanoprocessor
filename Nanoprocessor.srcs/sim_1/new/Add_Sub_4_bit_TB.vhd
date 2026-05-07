@@ -21,7 +21,6 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -40,20 +39,20 @@ architecture Behavioral of Add_Sub_4_bit_TB is
 
 component Add_Sub_4_bit
         Port(
-            A_AS     : in DT;
-            B_AS     : in DT;
+            A_AS     : in std_logic_vector(3 downto 0);
+            B_AS     : in std_logic_vector(3 downto 0);
             CTRL     : in STD_LOGIC;
-            S_AS     : out DT;
+            S_AS     : out std_logic_vector(3 downto 0);
             Zero     : out STD_LOGIC;
             OverFlow : out STD_LOGIC
         );
     end component;
 
-    signal tb_A_AS     : DT := "0000";
-    signal tb_B_AS     : DT := "0000";
+    signal tb_A_AS     : std_logic_vector(3 downto 0) := "0000";
+    signal tb_B_AS     : std_logic_vector(3 downto 0) := "0000";
     signal tb_CTRL     : STD_LOGIC := '0';
     
-    signal tb_S_AS     : DT;
+    signal tb_S_AS     : std_logic_vector(3 downto 0);
     signal tb_Zero     : STD_LOGIC;
     signal tb_OverFlow : STD_LOGIC;
     

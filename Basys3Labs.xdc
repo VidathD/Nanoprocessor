@@ -19,8 +19,8 @@ set_property PACKAGE_PIN V19 [get_ports {Led[3]}]
 set_property PACKAGE_PIN P3 [get_ports Underflow]
 	set_property IOSTANDARD LVCMOS33 [get_ports Underflow]
 ## Error flag 
-set_property PACKAGE_PIN N3 [get_ports Error]
-	set_property IOSTANDARD LVCMOS33 [get_ports Error]
+set_property PACKAGE_PIN N3 [get_ports ZeroDivError]
+	set_property IOSTANDARD LVCMOS33 [get_ports ZeroDivError]
 ## Zero flag
 set_property PACKAGE_PIN P1 [get_ports Zero]
 	set_property IOSTANDARD LVCMOS33 [get_ports Zero]
