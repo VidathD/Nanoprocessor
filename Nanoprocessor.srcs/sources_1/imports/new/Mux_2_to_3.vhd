@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -32,16 +33,20 @@ use IEEE.STD_LOGIC_1164.ALL;
 --use UNISIM.VComponents.all;
 
 entity Mux_2_to_3 is
-    Port ( D0 : in STD_LOGIC_VECTOR (2 downto 0);
-           D1 : in STD_LOGIC_VECTOR (2 downto 0);
-           S : in STD_LOGIC;
-           Y : out STD_LOGIC_VECTOR (2 downto 0));
+    Port ( D0 : in ROM;
+           D1 : in ROM;
+           S : in SL;
+           Y : out ROM);
 end Mux_2_to_3;
 
 architecture Behavioral of Mux_2_to_3 is
 
+signal Sbar : SL;
+
 begin
-    -- When S is '0', output is D0; when S is '1', output is D1
-    Y <= D0 when (S = '0') else D1;
+    Sbar<=not S;
+    Y(0)<=(D0(0) and Sbar) or (D1(0) and S);
+    Y(1)<=(D0(1) and Sbar) or (D1(1) and S);
+    Y(2)<=(D0(2) and Sbar) or (D1(2) and S);
 end Behavioral;
 

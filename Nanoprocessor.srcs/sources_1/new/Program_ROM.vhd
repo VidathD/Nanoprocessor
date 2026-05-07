@@ -22,6 +22,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use ieee.numeric_std.all;
+use work.buses.all;
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
 --use IEEE.NUMERIC_STD.ALL;
@@ -32,14 +33,14 @@ use ieee.numeric_std.all;
 --use UNISIM.VComponents.all;
 
 entity Program_ROM is
-    Port ( address : in std_logic_vector (2 downto 0);
-           data : out std_logic_vector (11 downto 0)
+    Port ( address : in ROM;
+           data : out I
     );
 end Program_ROM;
 
 architecture Behavioral of Program_ROM is
 
-type rom_type is array (0 to 7) of std_logic_vector(11 downto 0);
+type rom_type is array (0 to 7) of I;
 
 signal instruction_ROM : rom_type := (
      "101110000001", -- ROM 0: MOVI R7, 1  (Start in R7 = 1)

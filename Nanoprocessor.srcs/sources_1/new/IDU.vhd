@@ -36,7 +36,7 @@ entity IDU is
     Port ( Inst : in I;
            JumpCheck : in SL;
            JumpFlag : out SL;
-           JumpAddr : out M;
+           JumpAddr : out ROM;
            RegEn : out M;
            LoadSel : out SL;
            IVal : out DT;
@@ -46,8 +46,6 @@ entity IDU is
 end IDU;
 
 architecture Behavioral of IDU is
-    signal OpCode : std_logic_vector (1 downto 0) := Inst(11 downto 10);
-    signal Reg : M := Inst(9 downto 7);
     signal Is_Jump : std_logic;
 
 begin

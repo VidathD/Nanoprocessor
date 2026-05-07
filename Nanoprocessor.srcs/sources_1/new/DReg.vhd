@@ -34,9 +34,9 @@ use WORK.BUSES.ALL;
 
 entity DReg is
     Port ( D : in DT;
-           Res : in STD_LOGIC;
-           Clk : in STD_LOGIC;
-           En : in STD_LOGIC;
+           Res : in SL;
+           Clk : in SL;
+           En : in SL;
            Q : out DT);
 end DReg;
 

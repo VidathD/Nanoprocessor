@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -33,12 +34,12 @@ use IEEE.STD_LOGIC_1164.ALL;
 
 entity Add_Sub_4_bit is
     Port(
-        A_AS     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
-        B_AS     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
-        CTRL     : in STD_LOGIC;
-        S_AS     : out STD_LOGIC_VECTOR(3 DOWNTO 0);
-        Zero     : out STD_LOGIC;
-        OverFlow : out STD_LOGIC
+        A_AS     : in DT;
+        B_AS     : in DT;
+        CTRL     : in SL;
+        S_AS     : out DT;
+        Zero     : out SL;
+        OverFlow : out SL
     );
 end Add_Sub_4_bit;
 
@@ -47,15 +48,15 @@ architecture Behavioral of Add_Sub_4_bit is
 
     component RCA_4
         Port ( 
-            A     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
-            B     : in STD_LOGIC_VECTOR (3 DOWNTO 0);
-            C_in  : in STD_LOGIC;
-            S     : out STD_LOGIC_VECTOR (3 DOWNTO 0);
-            C_out : out STD_LOGIC
+            A     : in DT;
+            B     : in DT;
+            C_in  : in SL;
+            S     : out DT;
+            Overflow : out SL
         );
     end component;
 
-    SIGNAL B_inter, S_inter: STD_LOGIC_VECTOR(3 DOWNTO 0);
+    SIGNAL B_inter, S_inter: DT;
 
 begin
 
@@ -72,18 +73,10 @@ begin
             B     => B_inter,
             C_in  => CTRL,
             S     => S_inter,
-            C_out => OverFlow
+            Overflow => OverFlow
         );
 
-    -- Zero flag evaluation 
-    process (S_inter)
-    begin
-        if S_inter = "0000" then
-            Zero <= '1';
-        else
-            Zero <= '0';
-        end if;
-    end process;
+    Zero<= not(S_inter(0) or S_inter(1) or S_inter(2) or S_inter(3));
 
     S_AS <= S_inter;
 
