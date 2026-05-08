@@ -52,24 +52,24 @@ architecture Behavioral of Mux_8_to_4 is
             Y: out bus8);
     end component;
 
-signal Y_dec : bus8;
+signal Yd : bus8;
 
 begin
 
 Decoder_3_to_8_0: Decoder_3_to_8 port map (
     I  => S,
-    Y  => Y_dec
+    Y  => Yd
 );
 
-Y(0) <= (Y_dec(0) AND D0(0)) OR (Y_dec(1) AND D1(0)) OR (Y_dec(2) AND D2(0)) OR (Y_dec(3) AND D3(0)) OR
-        (Y_dec(4) AND D4(0)) OR (Y_dec(5) AND D5(0)) OR (Y_dec(6) AND D6(0)) OR (Y_dec(7) AND D7(0));
+Y(0) <= (Yd(0) AND D0(0)) OR (Yd(1) AND D1(0)) OR (Yd(2) AND D2(0)) OR (Yd(3) AND D3(0)) OR
+        (Yd(4) AND D4(0)) OR (Yd(5) AND D5(0)) OR (Yd(6) AND D6(0)) OR (Yd(7) AND D7(0));
 
-Y(1) <= (Y_dec(0) AND D0(1)) OR (Y_dec(1) AND D1(1)) OR (Y_dec(2) AND D2(1)) OR (Y_dec(3) AND D3(1)) OR
-        (Y_dec(4) AND D4(1)) OR (Y_dec(5) AND D5(1)) OR (Y_dec(6) AND D6(1)) OR (Y_dec(7) AND D7(1));
+Y(1) <= (Yd(0) AND D0(1)) OR (Yd(1) AND D1(1)) OR (Yd(2) AND D2(1)) OR (Yd(3) AND D3(1)) OR
+        (Yd(4) AND D4(1)) OR (Yd(5) AND D5(1)) OR (Yd(6) AND D6(1)) OR (Yd(7) AND D7(1));
 
-Y(2) <= (Y_dec(0) AND D0(2)) OR (Y_dec(1) AND D1(2)) OR (Y_dec(2) AND D2(2)) OR (Y_dec(3) AND D3(2)) OR
-        (Y_dec(4) AND D4(2)) OR (Y_dec(5) AND D5(2)) OR (Y_dec(6) AND D6(2)) OR (Y_dec(7) AND D7(2));
+Y(2) <= (Yd(0) AND D0(2)) OR (Yd(1) AND D1(2)) OR (Yd(2) AND D2(2)) OR (Yd(3) AND D3(2)) OR
+        (Yd(4) AND D4(2)) OR (Yd(5) AND D5(2)) OR (Yd(6) AND D6(2)) OR (Yd(7) AND D7(2));
 
-Y(3) <= (Y_dec(0) AND D0(3)) OR (Y_dec(1) AND D1(3)) OR (Y_dec(2) AND D2(3)) OR (Y_dec(3) AND D3(3)) OR
-        (Y_dec(4) AND D4(3)) OR (Y_dec(5) AND D5(3)) OR (Y_dec(6) AND D6(3)) OR (Y_dec(7) AND D7(3));
+Y(3) <= (Yd(0) AND D0(3)) OR (Yd(1) AND D1(3)) OR (Yd(2) AND D2(3)) OR (Yd(3) AND D3(3)) OR
+        (Yd(4) AND D4(3)) OR (Yd(5) AND D5(3)) OR (Yd(6) AND D6(3)) OR (Yd(7) AND D7(3));
 end Behavioral;
