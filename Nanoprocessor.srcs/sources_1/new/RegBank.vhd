@@ -35,23 +35,22 @@ use WORK.BUSES.ALL;
 entity RegBank is
     Port ( RegSel : in M;
            D : in DT;
-           Res : in STD_LOGIC;
-           Clk : in STD_LOGIC;
+           Res : in SL;
+           Clk : in SL;
            RegVals : out DB);
 end RegBank;
 
 architecture Behavioral of RegBank is
     component Decoder_3_to_8
         Port ( I : in M;
-               EN : in STD_LOGIC;
                Y : out bus8);
     end component;
     
     component DReg
         Port ( D : in DT;
-               Res : in STD_LOGIC;
-               Clk : in STD_LOGIC;
-               En : in STD_LOGIC;
+               Res : in SL;
+               Clk : in SL;
+               En : in SL;
                Q : out DT);
     end component;
         
@@ -62,7 +61,6 @@ begin
     RegDecoder : Decoder_3_to_8
         port map(
             I  => RegSel,
-            EN => '1',
             Y  => RegSelArr
         );
         

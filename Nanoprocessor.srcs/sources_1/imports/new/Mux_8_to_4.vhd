@@ -21,7 +21,6 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-use IEEE.NUMERIC_STD.ALL;
 use work.buses.all;
 
 -- Uncomment the following library declaration if using
@@ -42,25 +41,35 @@ entity Mux_8_to_4 is
            D5 : in DT;
            D6 : in DT;
            D7 : in DT;
-           S : in STD_LOGIC_VECTOR (2 downto 0);
+           S : in M;
            Y : out DT);
 end Mux_8_to_4;
 
 architecture Behavioral of Mux_8_to_4 is
+    component Decoder_3_to_8
+        port(
+            I: in M;
+            Y: out bus8);
+    end component;
 
-    type DT_Array is array (0 to 7) of DT;
-    signal Inputs : DT_Array;
+signal Yd : bus8;
 
 begin
 
-    Inputs(0) <= D0;
-    Inputs(1) <= D1;
-    Inputs(2) <= D2;
-    Inputs(3) <= D3;
-    Inputs(4) <= D4;
-    Inputs(5) <= D5;
-    Inputs(6) <= D6;
-    Inputs(7) <= D7;
+Decoder_3_to_8_0: Decoder_3_to_8 port map (
+    I  => S,
+    Y  => Yd
+);
 
-    Y <= Inputs(to_integer(unsigned(S)));
+Y(0) <= (Yd(0) AND D0(0)) OR (Yd(1) AND D1(0)) OR (Yd(2) AND D2(0)) OR (Yd(3) AND D3(0)) OR
+        (Yd(4) AND D4(0)) OR (Yd(5) AND D5(0)) OR (Yd(6) AND D6(0)) OR (Yd(7) AND D7(0));
+
+Y(1) <= (Yd(0) AND D0(1)) OR (Yd(1) AND D1(1)) OR (Yd(2) AND D2(1)) OR (Yd(3) AND D3(1)) OR
+        (Yd(4) AND D4(1)) OR (Yd(5) AND D5(1)) OR (Yd(6) AND D6(1)) OR (Yd(7) AND D7(1));
+
+Y(2) <= (Yd(0) AND D0(2)) OR (Yd(1) AND D1(2)) OR (Yd(2) AND D2(2)) OR (Yd(3) AND D3(2)) OR
+        (Yd(4) AND D4(2)) OR (Yd(5) AND D5(2)) OR (Yd(6) AND D6(2)) OR (Yd(7) AND D7(2));
+
+Y(3) <= (Yd(0) AND D0(3)) OR (Yd(1) AND D1(3)) OR (Yd(2) AND D2(3)) OR (Yd(3) AND D3(3)) OR
+        (Yd(4) AND D4(3)) OR (Yd(5) AND D5(3)) OR (Yd(6) AND D6(3)) OR (Yd(7) AND D7(3));
 end Behavioral;

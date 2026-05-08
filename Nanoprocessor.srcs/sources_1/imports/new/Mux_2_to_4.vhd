@@ -33,15 +33,21 @@ use work.buses.all;
 --use UNISIM.VComponents.all;
 
 entity Mux_2_to_4 is
-    Port ( D0 : in ROM;
-           D1 : in ROM;
+    Port ( D0 : in DT;
+           D1 : in DT;
            S : in SL;
-           Y : out ROM);
+           Y : out DT);
 end Mux_2_to_4;
 
 architecture Behavioral of Mux_2_to_4 is
 
+signal Sbar : SL;
+
 begin
-    Y <= D0 when (S = '0') else D1;
+    Sbar<=not S;
+    Y(0)<=(D0(0) and Sbar) or (D1(0) and S);
+    Y(1)<=(D0(1) and Sbar) or (D1(1) and S);
+    Y(2)<=(D0(2) and Sbar) or (D1(2) and S);
+    Y(3)<=(D0(3) and Sbar) or (D1(3) and S);
 end Behavioral;
 
