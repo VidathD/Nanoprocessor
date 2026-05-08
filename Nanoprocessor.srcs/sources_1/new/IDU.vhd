@@ -77,8 +77,7 @@ begin
     Is_JZR  <= Inst(13) and Inst(12) and Inst(11) and Inst(10);      -- OpCode 15: JZR
     
     Is_Jump <= Is_JMP or (Is_JZR and JumpCheck);
-    -- Jump instructions do not write back, whether taken or not.
-    WriteEnable <= not (Is_JMP or Is_JZR);
+    WriteEnable <= not Is_Jump;
     
     JumpAddr <= Inst(3 downto 0);
     JumpFlag <= Is_Jump;

@@ -167,7 +167,6 @@ signal ALU_Mag : Seg7;
 signal ALU_Sign : Seg7;
 signal PC_Ones : Seg7;
 signal PC_Tens : Seg7;
-signal RegAIsZero : SL;
 
 signal refresh_counter : unsigned(19 downto 0) := (others => '0');
 signal LED_activating_counter : std_logic_vector(1 downto 0);
@@ -175,7 +174,6 @@ signal LED_activating_counter : std_logic_vector(1 downto 0);
 begin
     Zero<=ZeroFlag;
     Led<=DBus(7);
-    RegAIsZero <= not (AVal(0) or AVal(1) or AVal(2) or AVal(3));
     
     ALU_0 : ALU port map (
         A=>AVal,
@@ -192,7 +190,7 @@ begin
     
     IDU_0 : IDU port map (
         Inst=>Ins,
-        JumpCheck=>RegAIsZero,
+        JumpCheck=>ZeroFlag,
         JumpFlag=>JumpFlag,
         JumpAddr=>JumpAddr,
         RegEn=>RegEn,

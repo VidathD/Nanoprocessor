@@ -290,8 +290,8 @@ begin
         D11 => DivResult,
         D12 => "0000",
         D13 => B,
-        D14 => A,
-        D15 => A,
+        D14 => "0000",
+        D15 => "0000",
         S => OpCode,
         Y => FinalResult
     );
