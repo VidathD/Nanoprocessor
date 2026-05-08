@@ -4,7 +4,7 @@
 -- 
 -- Create Date: 04/29/2026 08:30:26 PM
 -- Design Name: 
--- Module Name: Program_ROM - Behavioral
+-- Module Name: Testing_ROM - Behavioral
 -- Project Name: 
 -- Target Devices: 
 -- Tool Versions: 
@@ -33,13 +33,13 @@ use work.buses.all;
 --library UNISIM;
 --use UNISIM.VComponents.all;
 
-entity Program_ROM is
+entity Testing_ROM is
     Port ( address : in ROM;
            data : out I
     );
-end Program_ROM;
+end Testing_ROM;
 
-architecture Behavioral of Program_ROM is
+architecture Behavioral of Testing_ROM is
 
 type rom_type is array (0 to 15) of I;
 

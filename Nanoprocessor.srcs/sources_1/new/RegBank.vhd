@@ -64,13 +64,7 @@ begin
             Y  => RegSelArr
         );
         
-    R0 : DReg port map(
-        D   => "0000",
-        Res => Res,
-        En  => '1',
-        Clk => Clk,
-        Q   => RegVals(0)
-    );
+    RegVals(0)<="0000";
     
     R1 : DReg port map(
         D   => D,

@@ -87,6 +87,12 @@ architecture Behavioral of Nanoprocessor is
         );
     end component;
     
+--    component Testing_ROM
+--        Port ( address : in ROM;
+--               data : out I
+--        );
+--    end component;
+    
     component Display_LUT
                 Port ( pc_address  : in ROM;
                    alu_result  : in DT; 
@@ -260,6 +266,11 @@ begin
         address=>IAddr,
         data=>Ins
     );
+    
+--    T_ROM : Testing_ROM port map (
+--        address=>IAddr,
+--        data=>Ins
+--    );
     
     Slow_Clock : Slow_clk port map (
         clk_in=>clk,

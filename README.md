@@ -4,12 +4,30 @@ Description
 - The Nanoprocessor project is a small 4-bit educational CPU implemented in VHDL targeting the Basys3 board. It provides a 14-bit instruction format (CCCAAABBBDDDD), a 4-bit register bank (8 registers R0–R7), a simple ALU (add, sub, logic, shift, mul, div), a 4-bit program counter (16-word ROM), and a multiplexed 4-digit 7-segment display + 4 LEDs for quick debugging.
 
 Port mappings (Basys3)
-- Clock: `Clk` -> pin W5
-- Reset (button): `Reset` -> pin U18
-- LEDs (4-bit): `Led[0]` -> U16, `Led[1]` -> E19, `Led[2]` -> U19, `Led[3]` -> V19
-- Status LEDs: `Zero` -> P1, `Overflow` -> L1
-- 7-segment segments (S_7Seg[0..6]): W7, W6, U8, V8, U5, V5, U7
-- 7-segment anodes (anode[0..3]): U2, U4, V4, W4
+
+| Signal | Pin | Description |
+|--------|-----|-------------|
+| `Clk` | W5 | System clock (100 MHz) |
+| `Reset` | U18 | Reset button (active low) |
+| `Led[0]` | U16 | 4-bit LED output (shows R7 value) |
+| `Led[1]` | E19 | |
+| `Led[2]` | U19 | |
+| `Led[3]` | V19 | |
+| `Zero` | P1 | Status flag: ALU result is zero |
+| `Overflow` | L1 | Status flag: Arithmetic overflow |
+| `Underflow` | P3 | Status flag: Division underflow |
+| `ZeroDivError` | N3 | Status flag: Divide by zero error |
+| `S_7Seg[0]` | W7 | 7-segment segment output (bit a) |
+| `S_7Seg[1]` | W6 | (bit b) |
+| `S_7Seg[2]` | U8 | (bit c) |
+| `S_7Seg[3]` | V8 | (bit d) |
+| `S_7Seg[4]` | U5 | (bit e) |
+| `S_7Seg[5]` | V5 | (bit f) |
+| `S_7Seg[6]` | U7 | (bit g) |
+| `anode[0]` | U2 | 7-segment digit select (digit 0: PC tens) |
+| `anode[1]` | U4 | (digit 1: PC units) |
+| `anode[2]` | V4 | (digit 2: ALU sign) |
+| `anode[3]` | W4 | (digit 3: ALU magnitude) |
 
 What is displayed
 - LEDs: show the 4-bit value of register R7 (driven by `Led <= DBus(7)` in `Nanoprocessor.vhd`).
@@ -30,24 +48,24 @@ Features
 Instruction set and machine code
 Format: C[13:10] A[9:7] B[6:4] D[3:0]
 
-| Mnemonic | Opcode (bin) | Description | Encoding template | Notes |
-|---|---:|---|---|---|
-| AND   | 0000 | Result = A & B | 0000 AAA BBB 0000 | `AND A,B` (write A := A & B)
-| OR    | 0001 | Result = A | B | 0001 AAA BBB 0000 | `OR A,B`
-| ADD   | 0010 | A + B | 0010 AAA BBB 0000 | `ADD A,B`
-| BNOT  | 0011 | Bitwise NOT of B | 0011 AAA BBB xxxx | ALU output is `NOT B`; `AAA` is still destination register
-| ANDN  | 0100 | A & (not B) | 0100 AAA BBB 0000 | `ANDN A,B`
-| ORN   | 0101 | A | (not B) | 0101 AAA BBB 0000 | `ORN A,B`
-| SUB   | 0110 | A - B | 0110 AAA BBB 0000 | `SUB A,B`
-| NEG   | 0111 | Two's complement of B (`-B`) | 0111 AAA BBB xxxx | ALU output is `-B`; `AAA` is destination
-| CMP   | 1000 | Compare A vs B | 1000 AAA BBB xttt | Compare type is in `D[2:0]`; `D[3]` is don't care
-| SHIFT | 1001 | Shift A (direction in D[0]) | 1001 AAA BBB xxxd | `dir=0` left, `dir=1` right; `D[3:1]` don't care
-| MUL   | 1010 | A * B | 1010 AAA BBB 0000 | `MUL A,B`
-| DIV   | 1011 | A / B | 1011 AAA BBB 0000 | `DIV A,B` (ZeroDivError on divide by 0)
-| MOVI  | 1100 | Move immediate to register A | 1100 AAA --- iiii | `MOVI A,imm` imm = 4-bit value
-| MOV   | 1101 | Move B -> A | 1101 AAA BBB 0000 | `MOV A,B`
-| JMP   | 1110 | Jump to address D (4-bit) | 1110 xxx xxx aaaa | `JumpAddr = D[3:0]`; A/B fields are don't care
-| JZR   | 1111 | Jump if selected register is zero | 1111 rrr xxx aaaa | `rrr` selects register to test (`R0`..`R7`), jump target is `aaaa`
+| # | Mnemonic | Opcode (bin) | Description | Assembly syntax | Machine code format | Notes |
+|---|---|---:|---|---|---|---|
+| 0 | AND | 0000 | `A := A AND B` | `AND A, B` | `0000 AAA BBB 0000` | Bitwise AND; result written to A |
+| 1 | OR | 0001 | `A := A OR B` | `OR A, B` | `0001 AAA BBB 0000` | Bitwise OR; result written to A |
+| 2 | ADD | 0010 | `A := A + B` | `ADD A, B` | `0010 AAA BBB 0000` | Arithmetic add; sets Overflow if signed overflow |
+| 3 | BNOT | 0011 | `A := NOT B` | `BNOT A, B` | `0011 AAA BBB xxxx` | Bitwise NOT of B; result written to A |
+| 4 | ANDN | 0100 | `A := A AND (NOT B)` | `ANDN A, B` | `0100 AAA BBB 0000` | AND-NOT operation |
+| 5 | ORN | 0101 | `A := A OR (NOT B)` | `ORN A, B` | `0101 AAA BBB 0000` | OR-NOT operation |
+| 6 | SUB | 0110 | `A := A - B` | `SUB A, B` | `0110 AAA BBB 0000` | Arithmetic subtract; sets Overflow if signed overflow |
+| 7 | NEG | 0111 | `A := -B` | `NEG A, B` | `0111 AAA BBB xxxx` | Two's complement negation of B; result written to A |
+| 8 | CMP | 1000 | Compare `A` vs `B` | `CMP A, B, type` | `1000 AAA BBB xttt` | Sets result based on compare type (see table below); D[2:0] is compare type |
+| 9 | SHIFT | 1001 | Shift `A` left/right | `SHIFT A, B, dir` | `1001 AAA BBB xxxd` | D[0]: 0=left shift, 1=right shift; result written to A |
+| 10 | MUL | 1010 | `A := A * B` | `MUL A, B` | `1010 AAA BBB 0000` | 4-bit signed multiply; sets Overflow if result out of range |
+| 11 | DIV | 1011 | `A := A / B` | `DIV A, B` | `1011 AAA BBB 0000` | 4-bit signed divide; sets ZeroDivError if B==0 |
+| 12 | MOVI | 1100 | `A := imm` | `MOVI A, imm` | `1100 AAA --- iiii` | Move 4-bit immediate value to register A; B field ignored |
+| 13 | MOV | 1101 | `A := B` | `MOV A, B` | `1101 AAA BBB 0000` | Copy register B to register A |
+| 14 | JMP | 1110 | Jump to addr | `JMP addr` | `1110 xxx xxx aaaa` | Unconditional jump; D[3:0] is target address (0-15); A/B ignored |
+| 15 | JZR | 1111 | Jump if `R==0` | `JZR R, addr` | `1111 RRR xxx aaaa` | Conditional jump if register R is zero; A[2:0]=R, D[3:0]=target addr |
 
 Compare types (for `CMP` instruction, encode into D[2:0]):
 - 000: LT (A < B)
