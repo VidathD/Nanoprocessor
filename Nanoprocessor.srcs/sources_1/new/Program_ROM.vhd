@@ -48,7 +48,7 @@ signal instruction_ROM : rom_type := (
      "001110010000", -- ROM 2: ADD R7, R1  (R7 = 1 + 2 = 3)
      "100100000011", -- ROM 3: MOVI R2, 3  (Store 3 in R2)
      "001110100000", -- ROM 4: ADD R7, R2  (R7 = 3 + 3 = 6)
-     "110000000111",  -- ROM 5: JZR R0, 5   (Halt program ) 
+     "110000000101",  -- ROM 5: JZR R0, 5   (Halt program ) 
      "00000000000",  -- ROM 6: NOP
      "00000000000"   -- ROM 7: NOP
  );
