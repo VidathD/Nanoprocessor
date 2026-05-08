@@ -150,16 +150,22 @@ def encode_instruction(parts, labels):
         if not (0 <= D <= 15):
             raise ValueError("Jump address out of range (0..15)")
     elif mnem == 'JZR':
-        # New encoding: 1111 RRR xxx AAAA => JZR Rn, addr
-        # Backward compatibility: JZR addr defaults to R0.
+        # Current encoding: JZR uses the global ALU Zero flag. A/B fields are ignored.
+        # Encoding: 1111 xxx xxx aaaa  (D[3:0] = target address)
         if len(parts) < 2:
-            raise ValueError("JZR expects register and address, or just address")
+            raise ValueError("JZR expects an address or label")
+        # Accept both `JZR addr` and legacy `JZR R, addr` but ignore any register operand
         if len(parts) >= 3:
-            A = parse_reg(parts[1].upper())
-            target = parts[2]
+            # if second token is a register, treat third as target; otherwise treat second as target
+            maybe_reg = parts[1].upper()
+            if REG_RE.match(maybe_reg):
+                target = parts[2]
+            else:
+                target = parts[1]
         else:
-            A = 0
             target = parts[1]
+        A = 0
+        B = 0
         if target in labels:
             D = labels[target]
         else:
@@ -211,10 +217,10 @@ def pretty_source(parts):
     if mnem == 'JMP' and len(parts) >= 2:
         return f"{mnem} {parts[1]}"
     if mnem == 'JZR':
-        if len(parts) >= 3:
-            return f"{mnem} {parts[1].upper()}, {parts[2]}"
+        # Prefer showing the jump target only (global Zero flag). Show last token as target.
         if len(parts) >= 2:
-            return f"{mnem} R0, {parts[1]}"
+            target = parts[-1]
+            return f"{mnem} {target}"
     return ' '.join(parts)
 
 def format_rom_line(index, word, parts, is_last=False):

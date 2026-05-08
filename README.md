@@ -65,7 +65,7 @@ Format: C[13:10] A[9:7] B[6:4] D[3:0]
 | 12 | MOVI | 1100 | `A := imm` | `MOVI A, imm` | `1100 AAA --- iiii` | Move 4-bit immediate value to register A; B field ignored |
 | 13 | MOV | 1101 | `A := B` | `MOV A, B` | `1101 AAA BBB 0000` | Copy register B to register A |
 | 14 | JMP | 1110 | Jump to addr | `JMP addr` | `1110 xxx xxx aaaa` | Unconditional jump; D[3:0] is target address (0-15); A/B ignored |
-| 15 | JZR | 1111 | Jump if `R==0` | `JZR R, addr` | `1111 RRR xxx aaaa` | Conditional jump if register R is zero; A[2:0]=R, D[3:0]=target addr |
+| 15 | JZR | 1111 | Jump if global Zero flag set | `JZR addr` | `1111 xxx xxx aaaa` | Conditional jump if the global ALU Zero flag (`Zero`) is set; D[3:0]=target addr; A/B fields are ignored |
 
 Compare types (for `CMP` instruction, encode into D[2:0]):
 - 000: LT (A < B)
@@ -78,7 +78,7 @@ Control-bit usage summary
 - `CMP`: only `D[2:0]` are used for compare type.
 - `SHIFT`: only `D[0]` is used for direction.
 - `JMP`: full jump address is `D[3:0]` (4-bit, 0-15); A/B fields are ignored.
-- `JZR`: `A[2:0]` selects which register is tested for zero, and `D[3:0]` is jump address.
+-- `JZR`: `D[3:0]` is jump address. `JZR` tests the global ALU Zero flag (`Zero`) — A/B fields are ignored.
 
 Notes on encoding and addressing
 - Registers: `R0`..`R7` encoded as 3-bit values in A or B fields.
@@ -115,9 +115,7 @@ JMP 7
 
 `JZR` syntax in assembler
 ```asm
-JZR R7, 12   ; jump to ROM address 12 only if R7 == 0
+JZR 12        ; jump to ROM address 12 if global ALU Zero flag is set
 ```
 
 You can paste the contents of `rom_out.bin` directly into the `instruction_ROM` initializer in `Program_ROM.vhd`.
-# Nanoprocessor
-Nanoprocessor design competition for CS1050 CODD module
