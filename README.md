@@ -119,5 +119,3 @@ JZR R7, 12   ; jump to ROM address 12 only if R7 == 0
 ```
 
 You can paste the contents of `rom_out.bin` directly into the `instruction_ROM` initializer in `Program_ROM.vhd`.
-# Nanoprocessor
-Nanoprocessor design competition for CS1050 CODD module

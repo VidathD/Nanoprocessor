@@ -291,7 +291,7 @@ begin
         D12 => "0000",
         D13 => B,
         D14 => "0000",
-        D15 => "0000",
+        D15 => A,
         S => OpCode,
         Y => FinalResult
     );
