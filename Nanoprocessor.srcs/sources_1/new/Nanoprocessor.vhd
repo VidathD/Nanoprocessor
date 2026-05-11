@@ -147,7 +147,7 @@ signal SumVal : DT;
 signal RegA,RegB,RegEn:M;
 signal IVal : DT;
 signal LoadSel : SL;
-signal JumpAddr : M;
+signal JumpAddr : ROM;
 signal JumpFlag : SL;
 signal InstPos : M;
 signal InstInc : M;
