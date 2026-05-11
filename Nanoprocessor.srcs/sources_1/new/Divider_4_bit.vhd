@@ -45,26 +45,23 @@ entity Divider_4_bit is
 end Divider_4_bit;
 
 architecture Behavioral of Divider_4_bit is
-    signal DivByZero : std_logic;
-    signal DivSpecialOverflow : std_logic;
+
 begin
-
-    DivByZero <= not (B(0) or B(1) or B(2) or B(3));
-    DivSpecialOverflow <= A(3) and (not A(2)) and (not A(1)) and (not A(0)) and B(3) and B(2) and B(1) and B(0);
-
-    ZeroDivError <= DivByZero;
-    Overflow <= DivSpecialOverflow;
 
     process(A, B)
     begin
+        ZeroDivError<='0';
+        Overflow<='0';
         Underflow <= '0';
-        if (DivByZero = '1') then
-            Q <= "0000";     
-        elsif (DivSpecialOverflow = '1') then
-            Q <= "0000";     
+        if (B = "0000") then
+            Q <= "0000";  
+            ZeroDivError<='1';   
+        elsif (A = "1000" and B = "1111") then
+            Q <= "0000";   
+            Overflow<='1';  
         else
             Q <= std_logic_vector(signed(A) / signed(B));
-            if (signed(A) /= 0 and abs(signed(A)) < abs(signed(B))) then
+            if (signed(A) /= 0 and to_integer(abs(signed(A))) < to_integer(abs(signed(B)))) then
                     Underflow <= '1';
                 else
                     Underflow <= '0';
