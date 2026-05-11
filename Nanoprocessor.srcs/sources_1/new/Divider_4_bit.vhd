@@ -61,7 +61,7 @@ begin
             Overflow<='1';  
         else
             Q <= std_logic_vector(signed(A) / signed(B));
-            if (signed(A) /= 0 and to_integer(abs(signed(A))) < to_integer(abs(signed(B)))) then
+            if (signed(A) rem signed(B)) /= 0 then
                     Underflow <= '1';
                 else
                     Underflow <= '0';

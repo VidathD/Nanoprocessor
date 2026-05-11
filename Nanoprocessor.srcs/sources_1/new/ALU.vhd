@@ -224,9 +224,17 @@ begin
         Overflow => SubOvf
     );
     
-    AandBbar <= A and Bbar;
+    BarAND_4bit_0 : AND_4bit port map (
+        A => A,
+        B => Bbar,
+        S => AandBbar
+    );
     
-    AorBbar <= A or Bbar;
+    BarOR_4bit_0 : OR_4bit port map (
+        A => A,
+        B => Bbar,
+        S => AorBbar
+    );
 
     SubZero <= not (SubResult(0) or SubResult(1) or SubResult(2) or SubResult(3));
     SubNeg <= SubResult(3);
@@ -271,8 +279,8 @@ begin
     IsAdd <= not OpCode(3) and not OpCode(2) and OpCode(1) and not OpCode(0);
     IsSub <= not OpCode(3) and OpCode(2) and OpCode(1) and not OpCode(0);
     IsMul <= OpCode(3) and not OpCode(2) and OpCode(1) and not OpCode(0);
-    IsShift <= not OpCode(3) and OpCode(2) and not OpCode(1) and OpCode(0);
-    IsDiv <= not OpCode(3) and OpCode(2) and OpCode(1) and OpCode(0);
+    IsShift <= OpCode(3) and not OpCode(2) and not OpCode(1) and OpCode(0);
+    IsDiv <= OpCode(3) and not OpCode(2) and OpCode(1) and OpCode(0);
     
     -- Final Result Multiplexer - Route to Result based on OpCode
     Output_Mux : Mux_16_to_4 port map(
@@ -306,8 +314,8 @@ begin
                 (IsShift and ShiftOvf) or
                 (IsDiv and DivOvf);
     
-    Underflow <= DivUndf;
+    Underflow <= DivUndf and IsDiv;
     
-    ZeroDivError <= DivErr;
+    ZeroDivError <= DivErr and IsDiv;
 
 end Behavioral;

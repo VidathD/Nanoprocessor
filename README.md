@@ -59,7 +59,7 @@ Format: C[13:10] A[9:7] B[6:4] D[3:0]
 | 6 | SUB | 0110 | `A := A - B` | `SUB A, B` | `0110 AAA BBB 0000` | Arithmetic subtract; sets Overflow if signed overflow |
 | 7 | NEG | 0111 | `A := -B` | `NEG A, B` | `0111 AAA BBB xxxx` | Two's complement negation of B; result written to A |
 | 8 | CMP | 1000 | Compare `A` vs `B` | `CMP A, B, type` | `1000 AAA BBB xttt` | Sets result based on compare type (see table below); D[2:0] is compare type |
-| 9 | SHIFT | 1001 | Shift `A` left/right | `SHIFT A, B, dir` | `1001 AAA BBB xxxd` | D[0]: 0=left shift, 1=right shift; result written to A |
+| 9 | SHIFT | 1001 | Shift `A` left/right | `SHIFT A, B, dir` | `1001 AAA BBB xxxd` | D[0]: 1=left shift, 0=right shift; result written to A |
 | 10 | MUL | 1010 | `A := A * B` | `MUL A, B` | `1010 AAA BBB 0000` | 4-bit signed multiply; sets Overflow if result out of range |
 | 11 | DIV | 1011 | `A := A / B` | `DIV A, B` | `1011 AAA BBB 0000` | 4-bit signed divide; sets ZeroDivError if B==0 |
 | 12 | MOVI | 1100 | `A := imm` | `MOVI A, imm` | `1100 AAA --- iiii` | Move 4-bit immediate value to register A; B field ignored |
