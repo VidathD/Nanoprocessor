@@ -34,16 +34,15 @@ use WORK.BUSES.ALL;
 
 entity DReg is
     Port ( D : in DT;
-           Res : in STD_LOGIC;
-           Clk : in STD_LOGIC;
-           En : in STD_LOGIC;
+           Res : in SL;
+           Clk : in SL;
+           En : in SL;
            Q : out DT);
 end DReg;
 
 architecture Behavioral of DReg is
 
 begin
-
     process (Clk) begin
         if (rising_edge(Clk)) then -- Check for rising edge of clock pulse
             if Res = '1' then      -- Clear output if reset is high

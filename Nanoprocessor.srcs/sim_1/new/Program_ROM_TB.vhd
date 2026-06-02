@@ -36,14 +36,21 @@ entity Program_ROM_TB is
 end Program_ROM_TB;
 
 architecture Behavioral of Program_ROM_TB is
+    -- Local aliases to avoid depending on work.Buses
+    subtype DT is std_logic_vector(3 downto 0);
+    subtype I is std_logic_vector(13 downto 0);
+    subtype M is std_logic_vector(2 downto 0);
+    subtype SL is std_logic;
+    subtype ROM is std_logic_vector(3 downto 0);
+    subtype Seg7 is std_logic_vector(6 downto 0);
 
     component Program_ROM
-        Port ( address : in std_logic_vector (2 downto 0);
-               data    : out std_logic_vector (11 downto 0));
+        Port ( address : in std_logic_vector(3 downto 0);
+               data    : out std_logic_vector(13 downto 0));
     end component;
-    
-    signal tb_address : std_logic_vector (2 downto 0) := "000";
-    signal tb_data    : std_logic_vector (11 downto 0);
+
+    signal tb_address : std_logic_vector(3 downto 0) := "0000";
+    signal tb_data    : std_logic_vector(13 downto 0);
     
 begin
 
@@ -52,40 +59,56 @@ begin
         data    => tb_data
     );
     process
-        begin
-                -- Test Address 0 ( MOVI R7, 1 -> 101110000001)
-                tb_address <= "000";
-                wait for 100 ns;
-                
-                -- Test Address 1 ( MOVI R1, 2 -> 100010000010)
-                tb_address <= "001";
-                wait for 100 ns;
-                
-                -- Test Address 2 (R7, R1 -> 001110010000)
-                tb_address <= "010";
-                wait for 100 ns;
-                
-                -- Test Address 3 ( R2, 3 -> 100100000011)
-                tb_address <= "011";
-                wait for 100 ns;
-                
-                -- Test Address 4 ( ADD R7, R2 -> 001110100000)
-                tb_address <= "100";
-                wait for 100 ns;
-                
-                -- Test Address 5 (JZR R0, 5 -> 110000000101)
-                tb_address <= "101";
-                wait for 100 ns;
-                
-                -- Test Address 6 
-                tb_address <= "110";
-                wait for 100 ns;
-                
-                -- Test Address 7 
-                tb_address <= "111";
-                wait for 100 ns;
+    begin
+        tb_address <= "0000";
+        wait for 50 ns;
 
-                wait;
-            end process;
+        tb_address <= "0001";
+        wait for 50 ns;
+
+        tb_address <= "0010";
+        wait for 50 ns;
+
+        tb_address <= "0011";
+        wait for 50 ns;
+
+        tb_address <= "0100";
+        wait for 50 ns;
+
+        tb_address <= "0101";
+        wait for 50 ns;
+
+        tb_address <= "0110";
+        wait for 50 ns;
+
+        tb_address <= "0111";
+        wait for 50 ns;
+
+        tb_address <= "1000";
+        wait for 50 ns;
+
+        tb_address <= "1001";
+        wait for 50 ns;
+
+        tb_address <= "1010";
+        wait for 50 ns;
+
+        tb_address <= "1011";
+        wait for 50 ns;
+
+        tb_address <= "1100";
+        wait for 50 ns;
+
+        tb_address <= "1101";
+        wait for 50 ns;
+
+        tb_address <= "1110";
+        wait for 50 ns;
+
+        tb_address <= "1111";
+        wait for 50 ns;
+
+        wait;
+    end process;
 
 end Behavioral;

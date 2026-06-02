@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+--use IEEE.NUMERIC_STD.ALL;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -39,6 +40,7 @@ entity Mux_2_to_4 is
 end Mux_2_to_4;
 
 architecture Behavioral of Mux_2_to_4 is
+
 begin
     Y <= D0 when (S = '0') else D1;
 end Behavioral;

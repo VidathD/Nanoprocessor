@@ -21,12 +21,11 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
 use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
---use IEEE.NUMERIC_STD.ALL;
-
 -- Uncomment the following library declaration if instantiating
 -- any Xilinx leaf cells in this code.
 --library UNISIM;
@@ -37,22 +36,26 @@ entity Nanoprocessor is
            Reset : in SL;
            Zero : out SL;
            Overflow : out SL;
+           Underflow : out SL;
+           ZeroDivError : out SL;
            Led : out DT;
-           S_7Seg : out STD_LOGIC_VECTOR (6 downto 0);
+           S_7Seg : out Seg7;
            anode: out STD_LOGIC_VECTOR (3 downto 0));
            
 end Nanoprocessor;
 
 architecture Behavioral of Nanoprocessor is
-    component Add_Sub_4_bit
-        Port(
-            A_AS     : in DT;
-            B_AS     : in DT;
-            CTRL     : in SL;
-            S_AS     : out DT;
-            Zero     : out SL;
-            OverFlow : out SL
-        );
+    component ALU
+        Port ( A : in DT;
+               B : in DT;
+               OpCode : in STD_LOGIC_VECTOR (3 downto 0);
+               ShiftDir : in SL;
+               CmpType : in STD_LOGIC_VECTOR (2 downto 0);
+               Overflow : out SL;
+               Underflow : out SL;
+               Zero : out SL;
+               ZeroDivError : out SL;
+               Result : out DT);
     end component;
     
     component RegBank
@@ -67,31 +70,37 @@ architecture Behavioral of Nanoprocessor is
         Port ( Inst : in I;
            JumpCheck : in SL;
            JumpFlag : out SL;
-           JumpAddr : out M;
+           JumpAddr : out ROM;
            RegEn : out M;
            LoadSel : out SL;
            IVal : out DT;
            A : out M;
            B : out M;
-           SubCtrl : out SL);
+           ALUOpcode : out STD_LOGIC_VECTOR (3 downto 0);
+           ShiftDir : out SL;
+           CmpType : out STD_LOGIC_VECTOR (2 downto 0));
     end component;
    
     component Program_ROM
-        Port ( address : in M;
+        Port ( address : in ROM;
                data : out I
         );
     end component;
     
-    component LUT_16_7
-        Port ( address : in DT;
-               data : out STD_LOGIC_VECTOR (6 downto 0));
-    end component;
+--    component Testing_ROM
+--        Port ( address : in ROM;
+--               data : out I
+--        );
+--    end component;
     
-    component Mux_2_to_3
-        Port ( D0 : in M;
-           D1 : in M;
-           S : in SL;
-           Y : out M);
+    component Display_LUT
+                Port ( pc_address  : in ROM;
+                   alu_result  : in DT; 
+                   seg_pc_tens   : out Seg7; 
+                   seg_pc_units  : out Seg7; 
+                   seg_alu_sign  : out Seg7; 
+                   seg_alu_mag   : out Seg7  
+                 );
     end component;
     
     component Mux_2_to_4
@@ -122,54 +131,61 @@ architecture Behavioral of Nanoprocessor is
     component Program_Counter
         Port ( Clk : in SL;
                Res : in SL;
-               D : in M;
-               Q : out M);
+               D : in ROM;
+               Q : out ROM);
     end component;
     
-    component RCA_3
-        Port ( A0 : in STD_LOGIC;
-               A1 : in STD_LOGIC;
-               A2 : in STD_LOGIC;
-               B0 : in STD_LOGIC;
-               B1 : in STD_LOGIC;
-               B2 : in STD_LOGIC;
-               C_in : in STD_LOGIC;
-               S0 : out STD_LOGIC;
-               S1 : out STD_LOGIC;
-               S2 : out STD_LOGIC;
-               C_out : out STD_LOGIC); 
+    component RCA_4_base
+        Port ( 
+            A     : in DT;
+            B     : in DT;
+            C_in  : in SL;
+            S     : out DT;
+            Overflow : out SL
+        );
     end component;
     
 signal s_clk : SL;
 signal Ins : I;
-signal IAddr : M;
+signal IAddr : ROM;
 signal DBus : DB;
 signal WData : DT;
 signal ZeroFlag : SL;
 signal AVal,BVal : DT;
-signal SubCtrl : SL;
-signal SumVal : DT;
+signal ALUOpcode : STD_LOGIC_VECTOR (3 downto 0);
+signal ALUResult : DT;
 signal RegA,RegB,RegEn:M;
 signal IVal : DT;
 signal LoadSel : SL;
-signal JumpAddr : M;
+signal JumpAddr : ROM;
 signal JumpFlag : SL;
-signal InstPos : M;
-signal InstInc : M;
-signal InstIncCarry : SL;
+signal InstPos : ROM;
+signal InstInc : ROM;
+signal ShiftDir : SL;
+signal CmpType : STD_LOGIC_VECTOR (2 downto 0);
+signal ALU_Mag : Seg7;
+signal ALU_Sign : Seg7;
+signal PC_Ones : Seg7;
+signal PC_Tens : Seg7;
+
+signal refresh_counter : unsigned(19 downto 0) := (others => '0');
+signal LED_activating_counter : std_logic_vector(1 downto 0);
 
 begin
-    anode<="1110";
     Zero<=ZeroFlag;
     Led<=DBus(7);
     
-    AddSub : Add_Sub_4_bit port map (
-        A_AS=>AVal,
-        B_AS=>BVal,
-        CTRL=>SubCtrl,
-        S_AS=>SumVal,
+    ALU_0 : ALU port map (
+        A=>AVal,
+        B=>BVal,
+        OpCode=>ALUOpcode,
+        ShiftDir=>ShiftDIr,
+        CmpType=>CmpType,
+        Overflow=>Overflow,
+        Underflow=>Underflow,
         Zero=>ZeroFlag,
-        OverFlow=>Overflow
+        ZeroDivError=>ZeroDivError,
+        Result=>ALUResult
     );
     
     IDU_0 : IDU port map (
@@ -182,7 +198,9 @@ begin
         IVal=>IVal,
         A=>RegA,
         B=>RegB,
-        SubCtrl=>SubCtrl   
+        ALUOpcode=>ALUOpcode,
+        ShiftDir=>ShiftDir,
+        CmpType=>CmpType
     );
     
     RegBank_0 : RegBank port map (
@@ -193,10 +211,14 @@ begin
         RegVals=>DBus 
     );
     
-    S7_LUT : LUT_16_7 port map(
-        address => DBus(7),
-        data => S_7Seg
-    );
+    S7_LUT : Display_LUT port map(
+            pc_address   => IAddr,      
+            alu_result   => DBus(7),    
+            seg_pc_tens  => PC_Tens,
+            seg_pc_units => PC_Ones,
+            seg_alu_sign => ALU_Sign,
+            seg_alu_mag  => ALU_Mag
+        );
     
     Mux_A : Mux_8_to_4 port map (
         D0=>Dbus(0),
@@ -224,7 +246,7 @@ begin
         Y=>BVal
     );
     
-    PC_Mux : Mux_2_to_3 port map (
+    PC_Mux : Mux_2_to_4 port map (
         D0=>InstInc,
         D1=>JumpAddr,
         S=>JumpFlag,
@@ -232,7 +254,7 @@ begin
     );
     
     Reg_Write_Mux : Mux_2_to_4 port map (
-        D0=>SumVal,
+        D0=>ALUResult,
         D1=>IVal,
         S=>LoadSel,
         Y=>WData
@@ -242,6 +264,11 @@ begin
         address=>IAddr,
         data=>Ins
     );
+    
+--    T_ROM : Testing_ROM port map (
+--        address=>IAddr,
+--        data=>Ins
+--    );
     
     Slow_Clock : Slow_clk port map (
         clk_in=>clk,
@@ -255,17 +282,48 @@ begin
         Q=>IAddr
     );
     
-    PC_Inc : RCA_3 port map (
-        A0=>IAddr(0),
-        A1=>IAddr(1),
-        A2=>IAddr(2),
-        B0=>'1',
-        B1=>'0',
-        B2=>'0',
-        S0=>InstInc(0),
-        S1=>InstInc(1),
-        S2=>InstInc(2),
-        C_out=>InstIncCarry,
-        C_in=>'0'
+    PC_Inc : RCA_4_base port map (
+        A=>IAddr,
+        B=>"0001",
+        S=>InstInc,
+        C_in=>'0',
+        Overflow=>open
     );
+    
+-----display
+    process(Clk)
+    begin
+        if rising_edge(Clk) then
+            refresh_counter <= refresh_counter + 1;
+        end if;
+    end process;
+    
+        
+    LED_activating_counter <= std_logic_vector(refresh_counter(19 downto 18));
+    
+        
+    process(LED_activating_counter, PC_Tens, PC_Ones, ALU_Sign, ALU_Mag)
+    begin
+        case LED_activating_counter is
+            when "00" =>
+                anode <= "0111";       
+                S_7Seg <= PC_Tens;
+                
+            when "01" =>
+                anode <= "1011";         
+                S_7Seg <= PC_Ones;
+                
+            when "10" =>
+                anode <= "1101";        
+                S_7Seg <= ALU_Sign;
+                
+            when "11" =>
+                anode <= "1110";         
+                S_7Seg <= ALU_Mag;
+                
+            when others =>
+                anode <= "1111";         
+                S_7Seg <= "1111111";
+        end case;
+    end process;
 end Behavioral;

@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -32,20 +33,20 @@ use IEEE.STD_LOGIC_1164.ALL;
 --use UNISIM.VComponents.all;
 
 entity Program_Counter is
-    Port ( D : in STD_LOGIC_VECTOR (2 downto 0);
-           Res : in STD_LOGIC;
-           Clk : in STD_LOGIC;
-           Q : out STD_LOGIC_VECTOR (2 downto 0));
+    Port ( D : in ROM;
+           Res : in SL;
+           Clk : in SL;
+           Q : out ROM);
 end Program_Counter;
 
 architecture Behavioral of Program_Counter is
 
 component D_FF
-Port ( D : in STD_LOGIC;
-           Res : in STD_LOGIC;
-           Clk : in STD_LOGIC;
-           Q : out STD_LOGIC;
-           Qbar : out STD_LOGIC);
+    Port ( D : in SL;
+           Res : in SL;
+           Clk : in SL;
+           Q : out SL;
+           Qbar : out SL);
 end component;
 
 begin
@@ -72,6 +73,13 @@ D_FF_2 : D_FF
             Clk=>Clk,
             Q=>Q(2)
             );
+D_FF_3 : D_FF
+            port map(
+                D=>D(3),
+                Res=>Res,
+                Clk=>Clk,
+                Q=>Q(3)
+                );
 
 
 end Behavioral;

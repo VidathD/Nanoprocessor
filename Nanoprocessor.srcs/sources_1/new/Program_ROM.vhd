@@ -22,6 +22,8 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use ieee.numeric_std.all;
+use work.buses.all;
+
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
 --use IEEE.NUMERIC_STD.ALL;
@@ -32,24 +34,42 @@ use ieee.numeric_std.all;
 --use UNISIM.VComponents.all;
 
 entity Program_ROM is
-    Port ( address : in std_logic_vector (2 downto 0);
-           data : out std_logic_vector (11 downto 0)
+    Port ( address : in ROM;
+           data : out I
     );
 end Program_ROM;
 
 architecture Behavioral of Program_ROM is
 
-type rom_type is array (0 to 7) of std_logic_vector(11 downto 0);
+type rom_type is array (0 to 15) of I;
 
 signal instruction_ROM : rom_type := (
-     "101110000001", -- ROM 0: MOVI R7, 1  (Start in R7 = 1)
-     "100010000010", -- ROM 1: MOVI R1, 2  (Store 2 in R1)
-     "001110010000", -- ROM 2: ADD R7, R1  (R7 = 1 + 2 = 3)
-     "011110010000", -- ROM 3: SUB R7, R1  (R7 = 3 - 2 = 1)  
-     "001110010000", -- ROM 4: ADD R7, R1  (R7 = 1 + 2 = 3)  
-     "100100000011", -- ROM 5: MOVI R2, 3  (Store 3 in R2)
-     "001110100000", -- ROM 6: ADD R7, R2  (R7 = 3 + 3 = 6)
-     "110000000111"  -- ROM 7: JZR R0, 7   (Halt program ) 
+    -- Program: compute 1 + 2 + 3 and store result in R7, then loop.
+    -- 0: MOVI R7, 0      ; clear accumulator
+    "11001110000000",
+    -- 1: MOVI R1, 1
+    "11000010000001",
+    -- 2: ADD  R7, R1      ; R7 += R1 (0 + 1)
+    "00101110010000",
+    -- 3: MOVI R1, 2
+    "11000010000010",
+    -- 4: ADD  R7, R1      ; R7 += 2
+    "00101110010000",
+    -- 5: MOVI R1, 3
+    "11000010000011",
+    -- 6: ADD  R7, R1      ; R7 += 3 -> R7 = 6
+    "00101110010000",
+    -- 7: JMP 7            ; loop here
+    "11100000000111",
+    -- 8..15: unused filled with zeros
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000",
+    "00000000000000"
  );
  
 begin

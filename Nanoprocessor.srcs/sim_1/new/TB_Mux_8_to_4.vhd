@@ -36,23 +36,31 @@ entity TB_Mux_8_to_4 is
 end TB_Mux_8_to_4;
 
 architecture Behavioral of TB_Mux_8_to_4 is
+    -- Local aliases to avoid depending on work.Buses
+    subtype DT is std_logic_vector(3 downto 0);
+    subtype I is std_logic_vector(13 downto 0);
+    subtype M is std_logic_vector(2 downto 0);
+    subtype SL is std_logic;
+    subtype ROM is std_logic_vector(3 downto 0);
+    subtype Seg7 is std_logic_vector(6 downto 0);
+
     component Mux_8_to_4
-        Port ( D0 : in STD_LOGIC_VECTOR (3 downto 0);
-               D1 : in STD_LOGIC_VECTOR (3 downto 0);
-               D2 : in STD_LOGIC_VECTOR (3 downto 0);
-               D3 : in STD_LOGIC_VECTOR (3 downto 0);
-               D4 : in STD_LOGIC_VECTOR (3 downto 0);
-               D5 : in STD_LOGIC_VECTOR (3 downto 0);
-               D6 : in STD_LOGIC_VECTOR (3 downto 0);
-               D7 : in STD_LOGIC_VECTOR (3 downto 0);
+        Port ( D0 : in std_logic_vector(3 downto 0);
+               D1 : in std_logic_vector(3 downto 0);
+               D2 : in std_logic_vector(3 downto 0);
+               D3 : in std_logic_vector(3 downto 0);
+               D4 : in std_logic_vector(3 downto 0);
+               D5 : in std_logic_vector(3 downto 0);
+               D6 : in std_logic_vector(3 downto 0);
+               D7 : in std_logic_vector(3 downto 0);
                S  : in STD_LOGIC_VECTOR (2 downto 0);
-               Y  : out STD_LOGIC_VECTOR (3 downto 0));
+               Y  : out std_logic_vector(3 downto 0));
     end component;
 
     -- Data signals
-    signal D0, D1, D2, D3, D4, D5, D6, D7 : STD_LOGIC_VECTOR(3 downto 0) := (others => '0');
+    signal D0, D1, D2, D3, D4, D5, D6, D7 : std_logic_vector(3 downto 0) := (others => '0');
     signal S : STD_LOGIC_VECTOR(2 downto 0) := "000";
-    signal Y : STD_LOGIC_VECTOR(3 downto 0);
+    signal Y : std_logic_vector(3 downto 0);
 
 begin
     -- Instantiate UUT

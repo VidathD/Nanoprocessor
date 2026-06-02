@@ -2,9 +2,9 @@
 -- Company: 
 -- Engineer: 
 -- 
--- Create Date: 04/30/2026 09:39:04 AM
+-- Create Date: 03.05.2026 10:45:30
 -- Design Name: 
--- Module Name: Mux_2_to_3 - Behavioral
+-- Module Name: AND_4bit - Behavioral
 -- Project Name: 
 -- Target Devices: 
 -- Tool Versions: 
@@ -21,6 +21,7 @@
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use work.buses.all;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
@@ -31,17 +32,20 @@ use IEEE.STD_LOGIC_1164.ALL;
 --library UNISIM;
 --use UNISIM.VComponents.all;
 
-entity Mux_2_to_3 is
-    Port ( D0 : in STD_LOGIC_VECTOR (2 downto 0);
-           D1 : in STD_LOGIC_VECTOR (2 downto 0);
-           S : in STD_LOGIC;
-           Y : out STD_LOGIC_VECTOR (2 downto 0));
-end Mux_2_to_3;
+entity AND_4bit is
+    Port ( A : in DT;
+           B : in DT;
+           S : out DT);
+end AND_4bit;
 
-architecture Behavioral of Mux_2_to_3 is
+architecture Behavioral of AND_4bit is
 
 begin
-    -- When S is '0', output is D0; when S is '1', output is D1
-    Y <= D0 when (S = '0') else D1;
-end Behavioral;
 
+    S(0)<=A(0) and B(0);
+    S(1)<=A(1) and B(1);
+    S(2)<=A(2) and B(2);
+    S(3)<=A(3) and B(3);
+
+
+end Behavioral;
